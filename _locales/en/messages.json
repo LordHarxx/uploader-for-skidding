@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Audio unavailable"
+   },
+   "bandpass_effect": {
+      "message": "Band-Pass Filter"
+   },
+   "chorus_effect": {
+      "message": "Chorus"
+   },
+   "compressor_effect": {
+      "message": "Compressor"
+   },
+   "delay_effect": {
+      "message": "Delay"
+   },
+   "distortion_effect": {
+      "message": "Distortion"
+   },
+   "download_button_label": {
+      "message": "Download audio"
+   },
+   "download_image_alt": {
+      "message": "Download icon"
+   },
+   "effects_title": {
+      "message": "Effects"
+   },
+   "enable_audio_preview": {
+      "message": "Enable audio preview"
+   },
+   "enable_generated_upload": {
+      "message": "Enable Generator of 10 Random Audios"
+   },
+   "enable_image_preview": {
+      "message": "Enable image preview"
+   },
+   "enable_multi_upload": {
+      "message": "Enable multiple uploads"
+   },
+   "enable_preview_column": {
+      "message": "Enable “Preview” column"
+   },
+   "enable_status_column": {
+      "message": "Enable “Status” column"
+   },
+   "extension_description": {
+      "message": "Make uploads easier! Uploader++ lets you send up to 10 audios at once on Roblox and create 10 variations from 1."
+   },
+   "gain_effect": {
+      "message": "Smooth Gain"
+   },
+   "generate_upload_button": {
+      "message": "Generate 10 audio variations"
+   },
+   "grup_id": {
+      "message": "group ID"
+   },
+   "grupid": {
+      "message": "Group ID"
+   },
+   "heading": {
+      "message": "Uploader++ Settings"
+   },
+   "highpass_effect": {
+      "message": "High-Pass Filter"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Automatic monitoring has started!"
+   },
+   "history_clear_button": {
+      "message": "Clear History"
+   },
+   "history_clear_confirm": {
+      "message": "Are you sure you want to clear all history?"
+   },
+   "history_clear_error": {
+      "message": "Error clearing history: "
+   },
+   "history_clear_success": {
+      "message": "History cleared successfully!"
+   },
+   "history_download_button": {
+      "message": "Download"
+   },
+   "history_download_error": {
+      "message": "Error downloading file: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Failed to fetch status."
+   },
+   "history_generated_on": {
+      "message": "Generated on: "
+   },
+   "history_load_error": {
+      "message": "Error loading history: "
+   },
+   "history_login_alert": {
+      "message": "You need to be logged into Roblox to check the audio status."
+   },
+   "history_no_records": {
+      "message": "No history found."
+   },
+   "history_no_user_assets_alert": {
+      "message": "No assets from the current user found to update."
+   },
+   "history_no_variations": {
+      "message": "No variations found"
+   },
+   "history_original_file": {
+      "message": "Original File: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Audios from another account"
+   },
+   "history_page_title": {
+      "message": "Generation History"
+   },
+   "history_refresh_status_button": {
+      "message": "Update Status"
+   },
+   "history_reload_button": {
+      "message": "Reload"
+   },
+   "history_start_monitoring_button": {
+      "message": "Start monitoring"
+   },
+   "history_status_approved": {
+      "message": "Approved"
+   },
+   "history_status_check_error": {
+      "message": "Error checking status"
+   },
+   "history_status_checking": {
+      "message": "Checking..."
+   },
+   "history_status_failed": {
+      "message": "Upload Failed"
+   },
+   "history_status_login_required": {
+      "message": "Login Required"
+   },
+   "history_status_no_id": {
+      "message": "No ID"
+   },
+   "history_status_not_found": {
+      "message": "Not found"
+   },
+   "history_status_other_account": {
+      "message": "Other Account"
+   },
+   "history_status_rejected": {
+      "message": "Rejected"
+   },
+   "history_status_rejected_banned": {
+      "message": "Rejected/Banned"
+   },
+   "history_status_reviewing": {
+      "message": "Reviewing"
+   },
+   "history_status_unknown": {
+      "message": "Unknown"
+   },
+   "history_title": {
+      "message": "History"
+   },
+   "history_update_status": {
+      "message": "Update Status"
+   },
+   "history_updating_status_button": {
+      "message": "Updating..."
+   },
+   "history_variations_count": {
+      "message": "Variations: "
+   },
+   "lowpass_effect": {
+      "message": "Low-Pass Filter"
+   },
+   "max_effect": {
+      "message": "Maximum 3 effects!"
+   },
+   "max_render_seconds": {
+      "message": "Max Render Time (s):"
+   },
+   "multi_upload_button": {
+      "message": "Upload multiple audios"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "View generation history"
+   },
+   "pause_button_label": {
+      "message": "Pause"
+   },
+   "play_button_label": {
+      "message": "Play"
+   },
+   "playback_rate_effect": {
+      "message": "Playback Speed"
+   },
+   "player_disabled_reason": {
+      "message": "Player disabled"
+   },
+   "popup_title": {
+      "message": "Uploader++ Settings"
+   },
+   "preview_column_header": {
+      "message": "Preview"
+   },
+   "preview_load_fail_message": {
+      "message": "Failed to load preview"
+   },
+   "preview_settings": {
+      "message": "Preview/Columns Settings"
+   },
+   "reverb_effect": {
+      "message": "Reverb"
+   },
+   "sample_rate": {
+      "message": "Sample Rate:"
+   },
+   "save_button": {
+      "message": "Save"
+   },
+   "select_effect_variate": {
+      "message": "Select up to 3 effects for variations:"
+   },
+   "selection_effect": {
+      "message": "Selected: "
+   },
+   "show_user_group_selector": {
+      "message": "Show User/Group selector"
+   },
+   "song_settings": {
+      "message": "Audio"
+   },
+   "status_column_header": {
+      "message": "Status"
+   },
+   "upload_controls": {
+      "message": "Upload Controls"
+   },
+   "userid": {
+      "message": "User ID"
+   }
+}

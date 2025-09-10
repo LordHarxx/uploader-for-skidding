@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Аудио недоступно"
+   },
+   "bandpass_effect": {
+      "message": "Полосовой фильтр"
+   },
+   "chorus_effect": {
+      "message": "Хорус"
+   },
+   "compressor_effect": {
+      "message": "Компрессор"
+   },
+   "delay_effect": {
+      "message": "Задержка"
+   },
+   "distortion_effect": {
+      "message": "Искажение"
+   },
+   "download_button_label": {
+      "message": "Скачать аудио"
+   },
+   "download_image_alt": {
+      "message": "Значок загрузки"
+   },
+   "effects_title": {
+      "message": "Эффекты"
+   },
+   "enable_audio_preview": {
+      "message": "Включить аудио‑предпросмотр"
+   },
+   "enable_generated_upload": {
+      "message": "Включить генератор 10 случайных аудио"
+   },
+   "enable_image_preview": {
+      "message": "Включить предпросмотр изображения"
+   },
+   "enable_multi_upload": {
+      "message": "Включить множественные загрузки"
+   },
+   "enable_preview_column": {
+      "message": "Включить столбец «Предпросмотр»"
+   },
+   "enable_status_column": {
+      "message": "Включить столбец «Статус»"
+   },
+   "extension_description": {
+      "message": "Сделайте загрузки проще! Uploader++ позволяет загружать до 10 аудио за раз в Roblox и создавать 10 вариаций из одного."
+   },
+   "gain_effect": {
+      "message": "Плавное усиление"
+   },
+   "generate_upload_button": {
+      "message": "Сгенерировать 10 вариаций аудио"
+   },
+   "grup_id": {
+      "message": "ID группы"
+   },
+   "grupid": {
+      "message": "ID группы"
+   },
+   "heading": {
+      "message": "Настройки Uploader++"
+   },
+   "highpass_effect": {
+      "message": "Высокочастотный фильтр"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Автоматический мониторинг запущен!"
+   },
+   "history_clear_button": {
+      "message": "Очистить историю"
+   },
+   "history_clear_confirm": {
+      "message": "Вы уверены, что хотите очистить всю историю?"
+   },
+   "history_clear_error": {
+      "message": "Ошибка при очистке истории: "
+   },
+   "history_clear_success": {
+      "message": "История успешно очищена!"
+   },
+   "history_download_button": {
+      "message": "Скачать"
+   },
+   "history_download_error": {
+      "message": "Ошибка при скачивании файла: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Не удалось получить статус."
+   },
+   "history_generated_on": {
+      "message": "Сгенерировано: "
+   },
+   "history_load_error": {
+      "message": "Ошибка загрузки истории: "
+   },
+   "history_login_alert": {
+      "message": "Чтобы проверить статус аудио, необходимо войти в Roblox."
+   },
+   "history_no_records": {
+      "message": "История не найдена."
+   },
+   "history_no_user_assets_alert": {
+      "message": "Ресурсы текущего пользователя для обновления не найдены."
+   },
+   "history_no_variations": {
+      "message": "Вариации не найдены"
+   },
+   "history_original_file": {
+      "message": "Исходный файл: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Аудио из другой учётной записи"
+   },
+   "history_page_title": {
+      "message": "История генерации"
+   },
+   "history_refresh_status_button": {
+      "message": "Обновить статус"
+   },
+   "history_reload_button": {
+      "message": "Перезагрузить"
+   },
+   "history_start_monitoring_button": {
+      "message": "Начать мониторинг"
+   },
+   "history_status_approved": {
+      "message": "Одобрено"
+   },
+   "history_status_check_error": {
+      "message": "Ошибка при проверке статуса"
+   },
+   "history_status_checking": {
+      "message": "Проверка..."
+   },
+   "history_status_failed": {
+      "message": "Сбой загрузки"
+   },
+   "history_status_login_required": {
+      "message": "Требуется вход"
+   },
+   "history_status_no_id": {
+      "message": "Нет ID"
+   },
+   "history_status_not_found": {
+      "message": "Не найдено"
+   },
+   "history_status_other_account": {
+      "message": "Другая учётная запись"
+   },
+   "history_status_rejected": {
+      "message": "Отклонено"
+   },
+   "history_status_rejected_banned": {
+      "message": "Отклонено/Заблокировано"
+   },
+   "history_status_reviewing": {
+      "message": "На проверке"
+   },
+   "history_status_unknown": {
+      "message": "Неизвестно"
+   },
+   "history_title": {
+      "message": "История"
+   },
+   "history_update_status": {
+      "message": "Обновить статус"
+   },
+   "history_updating_status_button": {
+      "message": "Обновление..."
+   },
+   "history_variations_count": {
+      "message": "Вариации: "
+   },
+   "lowpass_effect": {
+      "message": "Низкочастотный фильтр"
+   },
+   "max_effect": {
+      "message": "Максимум 3 эффекта!"
+   },
+   "max_render_seconds": {
+      "message": "Максимальное время рендеринга (с):"
+   },
+   "multi_upload_button": {
+      "message": "Загрузить несколько аудио"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "Просмотреть историю генерации"
+   },
+   "pause_button_label": {
+      "message": "Пауза"
+   },
+   "play_button_label": {
+      "message": "Воспроизвести"
+   },
+   "playback_rate_effect": {
+      "message": "Скорость воспроизведения"
+   },
+   "player_disabled_reason": {
+      "message": "Плеер отключен"
+   },
+   "popup_title": {
+      "message": "Настройки Uploader++"
+   },
+   "preview_column_header": {
+      "message": "Предпросмотр"
+   },
+   "preview_load_fail_message": {
+      "message": "Не удалось загрузить предпросмотр"
+   },
+   "preview_settings": {
+      "message": "Настройки предпросмотра/столбцов"
+   },
+   "reverb_effect": {
+      "message": "Реверберация"
+   },
+   "sample_rate": {
+      "message": "Частота дискретизации:"
+   },
+   "save_button": {
+      "message": "Сохранить"
+   },
+   "select_effect_variate": {
+      "message": "Выберите до 3 эффектов для вариаций:"
+   },
+   "selection_effect": {
+      "message": "Выбрано: "
+   },
+   "show_user_group_selector": {
+      "message": "Показывать селектор Пользователь/Группа"
+   },
+   "song_settings": {
+      "message": "Аудио"
+   },
+   "status_column_header": {
+      "message": "Статус"
+   },
+   "upload_controls": {
+      "message": "Элементы управления загрузкой"
+   },
+   "userid": {
+      "message": "ID пользователя"
+   }
+}

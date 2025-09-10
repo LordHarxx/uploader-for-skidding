@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Script Documentation - background.js</title>
+    <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+    h1, h2, h3 { color: #333; }
+    code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+    .code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+    .interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+    .script-name { font-weight: bold; color: #005a9c; }
+    ul { padding-left: 20px; }
+    </style>
+</head>
+
+<body>
+    <h1>Documentation: <code>background.js</code></h1>
+    <p>
+        The <code>background.js</code> script (Service Worker) is the central and most crucial component of the extension.
+        It runs in the background, regardless of any open tab, and serves as the main orchestrator, data processor, and
+        communication gateway for all other parts of the extension.
+    </p>
+    <h2>Overview and Main Purpose</h2>
+    <p>
+        As a Service Worker, <code>background.js</code> has elevated permissions that content scripts (such as
+        <code>content.js</code> and <code>audioPreview.js</code>) do not have. It is responsible for all tasks requiring
+        access to Chrome APIs, communication with external servers (Roblox), and database management.
+    </p>
+    <p>Its main responsibilities are:</p>
+    <ul>
+        <li><strong>API Gateway:</strong> It is the <strong>only</strong> script that makes calls to Roblox APIs. It
+            centralizes all requests, such as uploads, moderation status checks, and asset URL retrieval.</li>
+        <li><strong>Database Controller:</strong> Manages all write and update interactions with IndexedDB (via
+            <code>db.js</code>).</li>
+        <li><strong>Message Router:</strong> Acts as a central hub that listens for messages from other scripts (UI and
+            content) and executes the requested actions.</li>
+        <li><strong>Script Injector:</strong> Monitors user navigation to inject helper scripts into relevant pages at
+            the right moment.</li>
+    </ul>
+    <hr>
+    <h2>Detailed Features</h2>
+    <h3>1. Event Listeners</h3>
+    <p>
+        The script logic is entirely event-driven, using two main Chrome listeners:
+    </p>
+    <h4>a. <code>chrome.webNavigation.onHistoryStateUpdated</code></h4>
+    <p>
+        This listener monitors URL changes in tabs. It is configured to trigger specifically when the user navigates to the
+        Creator Dashboard. Its purpose is to inject the <code>row-display-fixer.js</code> script to fix Roblox CSS layout issues before other content scripts (like <code>audioPreview.js</code>) attempt to modify the table. This
+        ensures the user interface is ready.
+    </p>
+    <div class="code-block">
+        <pre><code>
+        chrome.webNavigation.onHistoryStateUpdated.addListener(
+        details => {
+            // Check if the URL matches the audio creations page
+            if (details.url.includes("activeTab=Audio") || ...) {
+            // Inject the CSS fix script
+            chrome.scripting.executeScript({
+                target: { tabId: details.tabId },
+                files: [ "row-display-fixer.js" ]
+            });
+            }
+        },
+        // URL filters to optimize execution
+        );
+    </code></pre>
+    </div>
+    <h4>b. <code>chrome.runtime.onMessage.addListener</code></h4>
+    <p>
+        This is the functional heart of the script. It acts as a large router that receives messages from all other
+        parts of the extension. Each message contains an <code>action</code> that determines the task to execute.
+    </p>
+    <p><strong>Handled Actions:</strong></p>
+    <ul>
+        <li><strong><code>getCSRF</code>, <code>getAssetUrl</code>, <code>getThumbnails</code>:</strong> Simple proxy actions.
+            They receive a request from a content script and call the corresponding function in
+            <code>robloxApi.js</code> to fetch Roblox data.</li>
+        <li><strong><code>uploadAudio</code>:</strong> Receives file data (name, Base64 content, destination) from
+            <code>content.js</code>, calls <code>robloxApi.uploadAudio</code> to upload, and returns the result.</li>
+        <li><strong><code>saveToHistory</code>:</strong> A more complex action. It receives generation data from
+            <code>content.js</code>, retrieves the current user ID, rebuilds files (Blobs) from Base64 data, and
+            calls <code>saveGenerationToHistory</code> in <code>db.js</code> to persist the data.</li>
+        <li><strong><code>getCurrentUserId</code>:</strong> Retrieves and returns the logged-in Roblox user ID.
+            Requested by <code>history.js</code>.</li>
+        <li><strong><code>saveAssetStatus</code> / <code>clearAssetStatus</code>:</strong> Database management actions.
+            They receive an Asset ID and its status (or a clear request) and call the corresponding functions in
+            <code>db.js</code>.</li>
+        <li><strong><code>getModerationStatus</code>:</strong> The most sophisticated API logic. It receives a list of
+            Asset IDs and attempts to determine their moderation statuses using fallback strategies across multiple
+            Roblox APIs (thumbnails, development, asset delivery) to get the most reliable possible answer.</li>
+    </ul>
+    <hr>
+    <h2>Interaction with Other Scripts</h2>
+    <p>
+        <code>background.js</code> is the central piece that connects all other scripts.
+    </p>
+    <div class="interaction">
+        <h3 class="script-name">robloxApi.js</h3>
+        <p><strong>Interaction Type:</strong> Direct Module Import</p>
+        <p>
+            <code>background.js</code> is the <strong>exclusive consumer</strong> of <code>robloxApi.js</code>. It
+            imports and uses all functions from this module to communicate with Roblox servers. No other script
+            interacts directly with the API.
+        </p>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">db.js</h3>
+        <p><strong>Interaction Type:</strong> Direct Module Import</p>
+        <p>
+            <code>background.js</code> is mainly responsible for <strong>writing and updating</strong> data in the
+            database. It imports and calls functions like <code>saveGenerationToHistory</code> and
+            <code>saveAssetStatus</code> to persist information received from other scripts.
+        </p>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">content.js</h3>
+        <p><strong>Interaction Type:</strong> Message Receiver</p>
+        <p>
+            <code>content.js</code> delegates all backend operations to <code>background.js</code>. It sends messages
+            with actions like <code>uploadAudio</code> (because it cannot make API requests) and
+            <code>saveToHistory</code> (to save generation results).
+        </p>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">history.js</h3>
+        <p><strong>Interaction Type:</strong> Message Receiver</p>
+        <p>
+            The history page (<code>history.js</code>) requires up-to-date data that can only be obtained via APIs. It
+            sends messages to <code>background.js</code> with actions like <code>getCurrentUserId</code> and
+            <code>getModerationStatus</code> to fetch this information in real time.
+        </p>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">audioPreview.js</h3>
+        <p><strong>Interaction Type:</strong> Message Receiver</p>
+        <p>
+            Just like <code>history.js</code>, <code>audioPreview.js</code> needs asset URLs and thumbnail statuses to render
+            its user interface on the Roblox page. It sends messages with actions like <code>getAssetUrl</code> and
+            <code>getThumbnails</code> so <code>background.js</code> can fetch this data.
+        </p>
+    </div>
+</body>
+</html>

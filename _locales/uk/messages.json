@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Аудіо недоступне"
+   },
+   "bandpass_effect": {
+      "message": "Смуговий фільтр"
+   },
+   "chorus_effect": {
+      "message": "Хор"
+   },
+   "compressor_effect": {
+      "message": "Компресор"
+   },
+   "delay_effect": {
+      "message": "Затримка"
+   },
+   "distortion_effect": {
+      "message": "Дисторшн"
+   },
+   "download_button_label": {
+      "message": "Завантажити аудіо"
+   },
+   "download_image_alt": {
+      "message": "Іконка завантаження"
+   },
+   "effects_title": {
+      "message": "Ефекти"
+   },
+   "enable_audio_preview": {
+      "message": "Увімкнути попередній перегляд аудіо"
+   },
+   "enable_generated_upload": {
+      "message": "Увімкнути генератор 10 випадкових аудіо"
+   },
+   "enable_image_preview": {
+      "message": "Увімкнути попередній перегляд зображення"
+   },
+   "enable_multi_upload": {
+      "message": "Увімкнути кілька завантажень"
+   },
+   "enable_preview_column": {
+      "message": "Увімкнути стовпець «Попередній перегляд»"
+   },
+   "enable_status_column": {
+      "message": "Увімкнути стовпець «Статус»"
+   },
+   "extension_description": {
+      "message": "Спрощує завантаження! Uploader++ дозволяє завантажувати до 10 аудіо одночасно в Roblox та створювати 10 варіантів з 1 файлу."
+   },
+   "gain_effect": {
+      "message": "Плавне підсилення"
+   },
+   "generate_upload_button": {
+      "message": "Створити 10 варіантів аудіо"
+   },
+   "grup_id": {
+      "message": "ID групи"
+   },
+   "grupid": {
+      "message": "ID групи"
+   },
+   "heading": {
+      "message": "Налаштування Uploader++"
+   },
+   "highpass_effect": {
+      "message": "Високочастотний фільтр"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Автоматичний моніторинг розпочато!"
+   },
+   "history_clear_button": {
+      "message": "Очистити історію"
+   },
+   "history_clear_confirm": {
+      "message": "Ви впевнені, що хочете очистити всю історію?"
+   },
+   "history_clear_error": {
+      "message": "Помилка під час очищення історії: "
+   },
+   "history_clear_success": {
+      "message": "Історія успішно очищена!"
+   },
+   "history_download_button": {
+      "message": "Завантажити"
+   },
+   "history_download_error": {
+      "message": "Помилка завантаження файлу: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Не вдалося отримати статус."
+   },
+   "history_generated_on": {
+      "message": "Створено: "
+   },
+   "history_load_error": {
+      "message": "Помилка завантаження історії: "
+   },
+   "history_login_alert": {
+      "message": "Вам потрібно увійти в Roblox, щоб перевірити статус аудіо."
+   },
+   "history_no_records": {
+      "message": "Історія не знайдена."
+   },
+   "history_no_user_assets_alert": {
+      "message": "Не знайдено ресурсів від поточного користувача для оновлення."
+   },
+   "history_no_variations": {
+      "message": "Варіанти не знайдено"
+   },
+   "history_original_file": {
+      "message": "Оригінальний файл: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Аудіо з іншого облікового запису"
+   },
+   "history_page_title": {
+      "message": "Історія створення"
+   },
+   "history_refresh_status_button": {
+      "message": "Оновити статус"
+   },
+   "history_reload_button": {
+      "message": "Перезавантажити"
+   },
+   "history_start_monitoring_button": {
+      "message": "Почати моніторинг"
+   },
+   "history_status_approved": {
+      "message": "Схвалено"
+   },
+   "history_status_check_error": {
+      "message": "Помилка перевірки статусу"
+   },
+   "history_status_checking": {
+      "message": "Перевірка..."
+   },
+   "history_status_failed": {
+      "message": "Завантаження не вдалося"
+   },
+   "history_status_login_required": {
+      "message": "Потрібно ввійти"
+   },
+   "history_status_no_id": {
+      "message": "Немає ID"
+   },
+   "history_status_not_found": {
+      "message": "Не знайдено"
+   },
+   "history_status_other_account": {
+      "message": "Інший обліковий запис"
+   },
+   "history_status_rejected": {
+      "message": "Відхилено"
+   },
+   "history_status_rejected_banned": {
+      "message": "Відхилено/Заблоковано"
+   },
+   "history_status_reviewing": {
+      "message": "Переглядається"
+   },
+   "history_status_unknown": {
+      "message": "Невідомо"
+   },
+   "history_title": {
+      "message": "Історія"
+   },
+   "history_update_status": {
+      "message": "Оновити статус"
+   },
+   "history_updating_status_button": {
+      "message": "Оновлення..."
+   },
+   "history_variations_count": {
+      "message": "Варіанти: "
+   },
+   "lowpass_effect": {
+      "message": "Низькочастотний фільтр"
+   },
+   "max_effect": {
+      "message": "Максимум 3 ефекти!"
+   },
+   "max_render_seconds": {
+      "message": "Максимальний час рендеру (с):"
+   },
+   "multi_upload_button": {
+      "message": "Завантажити кілька аудіо"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "Переглянути історію створення"
+   },
+   "pause_button_label": {
+      "message": "Пауза"
+   },
+   "play_button_label": {
+      "message": "Відтворити"
+   },
+   "playback_rate_effect": {
+      "message": "Швидкість відтворення"
+   },
+   "player_disabled_reason": {
+      "message": "Плеєр вимкнено"
+   },
+   "popup_title": {
+      "message": "Налаштування Uploader++"
+   },
+   "preview_column_header": {
+      "message": "Попередній перегляд"
+   },
+   "preview_load_fail_message": {
+      "message": "Не вдалося завантажити попередній перегляд"
+   },
+   "preview_settings": {
+      "message": "Налаштування попереднього перегляду/стовпців"
+   },
+   "reverb_effect": {
+      "message": "Реверберація"
+   },
+   "sample_rate": {
+      "message": "Частота дискретизації:"
+   },
+   "save_button": {
+      "message": "Зберегти"
+   },
+   "select_effect_variate": {
+      "message": "Виберіть до 3 ефектів для варіацій:"
+   },
+   "selection_effect": {
+      "message": "Вибрано: "
+   },
+   "show_user_group_selector": {
+      "message": "Показати селектор користувача/групи"
+   },
+   "song_settings": {
+      "message": "Аудіо"
+   },
+   "status_column_header": {
+      "message": "Статус"
+   },
+   "upload_controls": {
+      "message": "Керування завантаженням"
+   },
+   "userid": {
+      "message": "ID користувача"
+   }
+}

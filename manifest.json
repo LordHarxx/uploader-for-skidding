@@ -1,0 +1,39 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "assets/icons/128x128.png",
+         "16": "assets/icons/16x16.png",
+         "48": "assets/icons/48x48.png"
+      },
+      "default_popup": "popup.html"
+   },
+   "author": "SPIRAL RBX",
+   "background": {
+      "service_worker": "background.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "js": [ "content.js", "audioPreview.js" ],
+      "matches": [ "https://create.roblox.com/*" ],
+      "run_at": "document_idle"
+   } ],
+   "default_locale": "en",
+   "description": "__MSG_extension_description__",
+   "homepage_url": "https://create.roblox.com/dashboard/creations?activeTab=Audio",
+   "host_permissions": [ "https://*.roblox.com/*", "https://*.rbxcdn.com/*" ],
+   "icons": {
+      "128": "assets/icons/128x128.png",
+      "16": "assets/icons/16x16.png",
+      "48": "assets/icons/48x48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoBKFak+zdEG2zwU37zcY8fBFtDuuIMwb/VbOKPqL0GPLZc4Hr0TGAcy+l8rQp/QfeDKi5luWyKzqJUzxN966bFhlvhSI36NZx90Vl+os/bAfbRZ72FWqDm/i9oQgGzGC+P4EzLW9q/e6UHQvxx5bzIADP2B4eYn7FeVgXss8B5goAly3Az7kWlKsj/RIPBZJsC+kkGkK/zdE2s1qbfkAYUhNzbTf+i4j0WedqSu6+RFmjgPnBSN1w3xUxQ/tStbjGDGFZWWaTRbU/DOfYN5CBeqRglVSzYs51NC/vI82/QmS/yWaapR0G04zROZPvNAo29DuMfUra/bgWWCi0kdiPQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_name_titler__",
+   "permissions": [ "activeTab", "scripting", "webNavigation", "storage" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.4.1",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "public/lame.min.js", "assets/*", "history.html", "db.js" ]
+   } ]
+}

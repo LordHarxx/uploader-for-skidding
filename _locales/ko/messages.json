@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "오디오를 사용할 수 없음"
+   },
+   "bandpass_effect": {
+      "message": "밴드패스 필터"
+   },
+   "chorus_effect": {
+      "message": "코러스"
+   },
+   "compressor_effect": {
+      "message": "컴프레서"
+   },
+   "delay_effect": {
+      "message": "딜레이"
+   },
+   "distortion_effect": {
+      "message": "디스토션"
+   },
+   "download_button_label": {
+      "message": "오디오 다운로드"
+   },
+   "download_image_alt": {
+      "message": "다운로드 아이콘"
+   },
+   "effects_title": {
+      "message": "이펙트"
+   },
+   "enable_audio_preview": {
+      "message": "오디오 미리보기 활성화"
+   },
+   "enable_generated_upload": {
+      "message": "개의 다양한 오디오 생성기 활성화"
+   },
+   "enable_image_preview": {
+      "message": "이미지 미리보기 활성화"
+   },
+   "enable_multi_upload": {
+      "message": "다중 업로드 활성화"
+   },
+   "enable_preview_column": {
+      "message": "“미리보기” 열 활성화"
+   },
+   "enable_status_column": {
+      "message": "“상태” 열 활성화"
+   },
+   "extension_description": {
+      "message": "업로드를 더 쉽게! Uploader++는 Roblox에서 10개의 오디오를 동시에 보내고 1개의 오디오에서 10개의 변형을 생성할 수 있습니다."
+   },
+   "gain_effect": {
+      "message": "부드러운 게인"
+   },
+   "generate_upload_button": {
+      "message": "오디오 변형 10개 생성"
+   },
+   "grup_id": {
+      "message": "그룹 ID"
+   },
+   "grupid": {
+      "message": "그룹 ID"
+   },
+   "heading": {
+      "message": "Uploader++ 설정"
+   },
+   "highpass_effect": {
+      "message": "하이패스 필터"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "자동 모니터링이 시작되었습니다!"
+   },
+   "history_clear_button": {
+      "message": "내역 지우기"
+   },
+   "history_clear_confirm": {
+      "message": "모든 내역을 지우시겠습니까?"
+   },
+   "history_clear_error": {
+      "message": "내역 지우기 오류: "
+   },
+   "history_clear_success": {
+      "message": "내역이 성공적으로 지워졌습니다!"
+   },
+   "history_download_button": {
+      "message": "다운로드"
+   },
+   "history_download_error": {
+      "message": "파일 다운로드 오류: "
+   },
+   "history_fetch_status_failed": {
+      "message": "상태 조회 실패."
+   },
+   "history_generated_on": {
+      "message": "생성일: "
+   },
+   "history_load_error": {
+      "message": "내역 로드 오류: "
+   },
+   "history_login_alert": {
+      "message": "오디오 상태를 확인하려면 Roblox에 로그인해야 합니다."
+   },
+   "history_no_records": {
+      "message": "내역을 찾을 수 없습니다."
+   },
+   "history_no_user_assets_alert": {
+      "message": "업데이트할 사용자의 자산을 찾을 수 없습니다."
+   },
+   "history_no_variations": {
+      "message": "변형을 찾을 수 없습니다"
+   },
+   "history_original_file": {
+      "message": "원본 파일: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ 다른 계정의 오디오"
+   },
+   "history_page_title": {
+      "message": "생성 내역"
+   },
+   "history_refresh_status_button": {
+      "message": "상태 업데이트"
+   },
+   "history_reload_button": {
+      "message": "다시 불러오기"
+   },
+   "history_start_monitoring_button": {
+      "message": "모니터링 시작"
+   },
+   "history_status_approved": {
+      "message": "승인됨"
+   },
+   "history_status_check_error": {
+      "message": "상태 확인 오류"
+   },
+   "history_status_checking": {
+      "message": "확인 중..."
+   },
+   "history_status_failed": {
+      "message": "업로드 실패"
+   },
+   "history_status_login_required": {
+      "message": "로그인 필요"
+   },
+   "history_status_no_id": {
+      "message": "ID 없음"
+   },
+   "history_status_not_found": {
+      "message": "찾을 수 없음"
+   },
+   "history_status_other_account": {
+      "message": "다른 계정"
+   },
+   "history_status_rejected": {
+      "message": "거부됨"
+   },
+   "history_status_rejected_banned": {
+      "message": "거부/차단됨"
+   },
+   "history_status_reviewing": {
+      "message": "검토 중"
+   },
+   "history_status_unknown": {
+      "message": "알 수 없음"
+   },
+   "history_title": {
+      "message": "기록"
+   },
+   "history_update_status": {
+      "message": "상태 업데이트"
+   },
+   "history_updating_status_button": {
+      "message": "업데이트 중..."
+   },
+   "history_variations_count": {
+      "message": "변형 수: "
+   },
+   "lowpass_effect": {
+      "message": "로우패스 필터"
+   },
+   "max_effect": {
+      "message": "최대 3개의 이펙트만 가능!"
+   },
+   "max_render_seconds": {
+      "message": "최대 렌더링 시간(초):"
+   },
+   "multi_upload_button": {
+      "message": "여러 오디오 업로드"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "생성 기록 보기"
+   },
+   "pause_button_label": {
+      "message": "일시 정지"
+   },
+   "play_button_label": {
+      "message": "재생"
+   },
+   "playback_rate_effect": {
+      "message": "재생 속도"
+   },
+   "player_disabled_reason": {
+      "message": "플레이어 비활성화됨"
+   },
+   "popup_title": {
+      "message": "Uploader++ 설정"
+   },
+   "preview_column_header": {
+      "message": "미리보기"
+   },
+   "preview_load_fail_message": {
+      "message": "미리보기를 불러오지 못했습니다"
+   },
+   "preview_settings": {
+      "message": "미리보기/열 설정"
+   },
+   "reverb_effect": {
+      "message": "리버브"
+   },
+   "sample_rate": {
+      "message": "샘플링 속도:"
+   },
+   "save_button": {
+      "message": "저장"
+   },
+   "select_effect_variate": {
+      "message": "변형에 대해 최대 3개의 이펙트를 선택하세요:"
+   },
+   "selection_effect": {
+      "message": "선택됨: "
+   },
+   "show_user_group_selector": {
+      "message": "사용자/그룹 선택기 표시"
+   },
+   "song_settings": {
+      "message": "오디오"
+   },
+   "status_column_header": {
+      "message": "상태"
+   },
+   "upload_controls": {
+      "message": "업로드 제어"
+   },
+   "userid": {
+      "message": "사용자 ID"
+   }
+}

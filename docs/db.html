@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Script Documentation - db.js</title>
+    <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+    h1, h2, h3 { color: #333; }
+    code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+    .code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+    .interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+    .script-name { font-weight: bold; color: #005a9c; }
+    ul { padding-left: 20px; }
+    </style>
+</head>
+
+<body>
+    <h1>Documentation: <code>db.js</code></h1>
+    <p>
+        The <code>db.js</code> script is a dedicated module that manages all data persistence for the extension.
+        It serves as an abstraction layer over the browser's IndexedDB API, providing a set of simple, promise-based
+        asynchronous functions to store, retrieve, and manage the extension's data.
+    </p>
+    <h2>Overview and Main Purpose</h2>
+    <p>
+        The main responsibility of <code>db.js</code> is to encapsulate the complexity of the IndexedDB API.
+        Instead of scattering database logic across multiple scripts, this module centralizes it,
+        making the rest of the code cleaner and easier to maintain.
+    </p>
+    <p>It manages two main data entities:</p>
+    <ul>
+        <li><strong>Generation History:</strong> Stores a complete record of each time a user generates audio variations.
+            This includes the original file, the generated variations (including the audio file as a
+            <code>Blob</code>), and the ID of the user who performed the action.</li>
+        <li><strong>Asset Status Cache:</strong> Maintains a local cache of moderation statuses for audio assets uploaded to Roblox.
+            This drastically improves performance on the history page by avoiding repeated API calls for assets whose status is already known.</li>
+    </ul>
+    <hr>
+    <h2>Database Structure (Schema)</h2>
+    <p>The script defines and manages an IndexedDB database named <strong><code>AudioHistoryDB</code></strong> with the following schema:</p>
+    <h3>1. Object Store: <code>generation_history</code></h3>
+    <ul>
+        <li><strong>Purpose:</strong> Stores complete records of each generation session.</li>
+        <li><strong>Primary Key:</strong> <code>id</code> (auto-increment).</li>
+        <li><strong>Fields:</strong>
+            <ul>
+                <li><code>timestamp</code>: Date and time when the generation occurred.</li>
+                <li><code>originalName</code>: The name of the original audio file uploaded by the user.</li>
+                <li><code>variations</code>: An array of objects, each representing a generated variation and containing
+                    <code>name</code>, <code>size</code>, <code>type</code>, <code>assetId</code> (Roblox ID after upload),
+                    and the audio file's <code>blob</code>. Storing the Blob allows the user to download the file directly from the history.</li>
+                <li><code>ownerUserId</code>: The Roblox user ID of the person who generated the audio, used to filter history between different accounts.</li>
+            </ul>
+        </li>
+    </ul>
+    <h3>2. Object Store: <code>asset_status</code></h3>
+    <ul>
+        <li><strong>Purpose:</strong> Acts as a cache for asset moderation statuses.</li>
+        <li><strong>Primary Key:</strong> <code>assetId</code>.</li>
+        <li><strong>Fields:</strong>
+            <ul>
+                <li><code>status</code>: The moderation status (e.g., 'Approved', 'Under Review', 'Rejected').</li>
+                <li><code>userId</code>: The owning user's ID, ensuring the cache is account-specific.</li>
+                <li><code>lastChecked</code>: A timestamp indicating when the status was last checked, used for cache invalidation logic.</li>
+            </ul>
+        </li>
+    </ul>
+    <hr>
+    <h2>Detailed Features (Exported Functions)</h2>
+    <div class="code-block">
+        <h4><code>openDB()</code></h4>
+        <pre><code>export function openDB() { ... }</code></pre>
+        <p>This is the core function that establishes the database connection.
+            The <code>onupgradeneeded</code> event is where the schema (object stores and their indexes) is created
+            or updated if the <code>DB_VERSION</code> is incremented, ensuring safe data migration.</p>
+    </div>
+    <div class="code-block">
+        <h4><code>saveGenerationToHistory(originalFileName, variationsWithIds, ownerUserId)</code></h4>
+        <pre><code>export async function saveGenerationToHistory(...) { ... }</code></pre>
+        <p>Responsible for saving a new generation record.
+            It opens a write transaction, formats the received data into a single history object,
+            and adds it to the <code>generation_history</code> store.</p>
+    </div>
+    <div class="code-block">
+        <h4><code>loadGenerationHistory()</code></h4>
+        <pre><code>export async function loadGenerationHistory() { ... }</code></pre>
+        <p>Retrieves all records from the <code>generation_history</code> store.
+            It uses a read transaction and reverses the results order so that the most recent appear first in the UI.</p>
+    </div>
+    <div class="code-block">
+        <h4><code>clearHistory()</code></h4>
+        <pre><code>export async function clearHistory() { ... }</code></pre>
+        <p>Deletes <strong>all</strong> extension data.
+            It starts a write transaction on both object stores (<code>generation_history</code> and <code>asset_status</code>)
+            and calls the <code>clear()</code> method on each to remove all records.</p>
+    </div>
+    <div class="code-block">
+        <h4><code>saveAssetStatus(assetId, status, userId)</code></h4>
+        <pre><code>export async function saveAssetStatus(...) { ... }</code></pre>
+        <p>Saves or updates the moderation status of a single asset in the cache.
+            It uses the <code>put()</code> method, which conveniently inserts a new record if the key (<code>assetId</code>) doesn't exist
+            or updates the existing record if it does.</p>
+    </div>
+    <div class="code-block">
+        <h4><code>loadAssetStatus(assetId, userId)</code></h4>
+        <pre><code>export async function loadAssetStatus(...) { ... }</code></pre>
+        <p>Reads the status of a single asset from the cache.
+            It includes a check to ensure the retrieved status belongs to the currently logged-in user,
+            preventing cache leaks between accounts.</p>
+    </div>
+    <div class="code-block">
+        <h4><code>clearAssetStatus(assetId, userId)</code></h4>
+        <pre><code>export async function clearAssetStatus(...) { ... }</code></pre>
+        <p>Removes the status of a specific asset from the cache.
+            This function is used by the history page to force a new status check from the Roblox API.</p>
+    </div>
+    <hr>
+    <h2>Interaction with Other Scripts</h2>
+    <p>
+        <code>db.js</code> is a library module and does not initiate any actions on its own.
+        It simply exports its functions for consumption by other scripts.
+    </p>
+    <div class="interaction">
+        <h3 class="script-name">background.js</h3>
+        <p><strong>Interaction Type:</strong> Primary Consumer (Writing)</p>
+        <p>
+            The background script is primarily responsible for <strong>writing</strong> to the database.
+            When it receives messages from <code>content.js</code> (such as <code>saveToHistory</code>)
+            or from <code>history.js</code> (such as <code>saveAssetStatus</code>),
+            it calls the corresponding writing functions in <code>db.js</code> to persist the data.
+        </p>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">history.js</h3>
+        <p><strong>Interaction Type:</strong> Primary Consumer (Reading and Management)</p>
+        <p>
+            The history page is primarily responsible for <strong>reading</strong> from the database to build its UI.
+            It directly calls <code>loadGenerationHistory</code> and <code>loadAssetStatus</code>.
+            In addition, it invokes management functions such as <code>clearHistory</code> and
+            <code>clearAssetStatus</code> in response to user actions.
+        </p>
+    </div>
+    <p>
+        Note that content scripts like <code>content.js</code> and <code>audioPreview.js</code> <strong>do not</strong>
+        interact directly with <code>db.js</code>. All database logic is centralized and accessed only by the background script
+        (for writing operations) and the history page (for reading and management operations).
+    </p>
+</body>
+</html>

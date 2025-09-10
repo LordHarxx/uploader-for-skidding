@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Ses mevcut değil"
+   },
+   "bandpass_effect": {
+      "message": "Bant Geçiş Filtresi"
+   },
+   "chorus_effect": {
+      "message": "Koro"
+   },
+   "compressor_effect": {
+      "message": "Kompresör"
+   },
+   "delay_effect": {
+      "message": "Gecikme"
+   },
+   "distortion_effect": {
+      "message": "Distorsiyon"
+   },
+   "download_button_label": {
+      "message": "Sesi indir"
+   },
+   "download_image_alt": {
+      "message": "İndirme simgesi"
+   },
+   "effects_title": {
+      "message": "Efektler"
+   },
+   "enable_audio_preview": {
+      "message": "Ses önizlemesini etkinleştir"
+   },
+   "enable_generated_upload": {
+      "message": "10 Rastgele Ses Üreticisini Etkinleştir"
+   },
+   "enable_image_preview": {
+      "message": "Resim önizlemesini etkinleştir"
+   },
+   "enable_multi_upload": {
+      "message": "Birden çok yüklemeyi etkinleştir"
+   },
+   "enable_preview_column": {
+      "message": "“Önizleme” sütununu etkinleştir"
+   },
+   "enable_status_column": {
+      "message": "“Durum” sütununu etkinleştir"
+   },
+   "extension_description": {
+      "message": "Yüklemeleri kolaylaştırın! Uploader++, Roblox'ta aynı anda 10 ses yüklemenizi ve 1 dosyadan 10 varyasyon oluşturmanızı sağlar."
+   },
+   "gain_effect": {
+      "message": "Yumuşak Kazanç"
+   },
+   "generate_upload_button": {
+      "message": "10 ses varyasyonu oluştur"
+   },
+   "grup_id": {
+      "message": "grup ID"
+   },
+   "grupid": {
+      "message": "Grup ID"
+   },
+   "heading": {
+      "message": "Uploader++ Ayarları"
+   },
+   "highpass_effect": {
+      "message": "Yüksek Geçiş Filtresi"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Otomatik izleme başladı!"
+   },
+   "history_clear_button": {
+      "message": "Geçmişi Temizle"
+   },
+   "history_clear_confirm": {
+      "message": "Tüm geçmişi temizlemek istediğinizden emin misiniz?"
+   },
+   "history_clear_error": {
+      "message": "Geçmiş temizlenirken hata oluştu: "
+   },
+   "history_clear_success": {
+      "message": "Geçmiş başarıyla temizlendi!"
+   },
+   "history_download_button": {
+      "message": "İndir"
+   },
+   "history_download_error": {
+      "message": "Dosya indirilemedi: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Durum alınamadı."
+   },
+   "history_generated_on": {
+      "message": "Oluşturuldu: "
+   },
+   "history_load_error": {
+      "message": "Geçmiş yüklenirken hata oluştu: "
+   },
+   "history_login_alert": {
+      "message": "Ses durumunu kontrol etmek için Roblox’a giriş yapmalısınız."
+   },
+   "history_no_records": {
+      "message": "Geçmiş bulunamadı."
+   },
+   "history_no_user_assets_alert": {
+      "message": "Güncellemek için mevcut kullanıcıdan hiçbir varlık bulunamadı."
+   },
+   "history_no_variations": {
+      "message": "Varyasyon bulunamadı"
+   },
+   "history_original_file": {
+      "message": "Orijinal Dosya: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Başka bir hesaptan sesler"
+   },
+   "history_page_title": {
+      "message": "Oluşturma Geçmişi"
+   },
+   "history_refresh_status_button": {
+      "message": "Durumu Güncelle"
+   },
+   "history_reload_button": {
+      "message": "Yeniden Yükle"
+   },
+   "history_start_monitoring_button": {
+      "message": "İzlemeyi başlat"
+   },
+   "history_status_approved": {
+      "message": "Onaylandı"
+   },
+   "history_status_check_error": {
+      "message": "Durum kontrol hatası"
+   },
+   "history_status_checking": {
+      "message": "Kontrol ediliyor..."
+   },
+   "history_status_failed": {
+      "message": "Yükleme Başarısız"
+   },
+   "history_status_login_required": {
+      "message": "Giriş Gerekli"
+   },
+   "history_status_no_id": {
+      "message": "ID yok"
+   },
+   "history_status_not_found": {
+      "message": "Bulunamadı"
+   },
+   "history_status_other_account": {
+      "message": "Başka Hesap"
+   },
+   "history_status_rejected": {
+      "message": "Reddedildi"
+   },
+   "history_status_rejected_banned": {
+      "message": "Reddedildi/Yasaklandı"
+   },
+   "history_status_reviewing": {
+      "message": "İnceleniyor"
+   },
+   "history_status_unknown": {
+      "message": "Bilinmiyor"
+   },
+   "history_title": {
+      "message": "Geçmiş"
+   },
+   "history_update_status": {
+      "message": "Durumu Güncelle"
+   },
+   "history_updating_status_button": {
+      "message": "Güncelleniyor..."
+   },
+   "history_variations_count": {
+      "message": "Varyasyonlar: "
+   },
+   "lowpass_effect": {
+      "message": "Alçak Geçiş Filtresi"
+   },
+   "max_effect": {
+      "message": "Maksimum 3 efekt!"
+   },
+   "max_render_seconds": {
+      "message": "Maksimum Render Süresi (s):"
+   },
+   "multi_upload_button": {
+      "message": "Birden çok ses yükle"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "Oluşturma geçmişini görüntüle"
+   },
+   "pause_button_label": {
+      "message": "Duraklat"
+   },
+   "play_button_label": {
+      "message": "Oynat"
+   },
+   "playback_rate_effect": {
+      "message": "Oynatma Hızı"
+   },
+   "player_disabled_reason": {
+      "message": "Oynatıcı devre dışı"
+   },
+   "popup_title": {
+      "message": "Uploader++ Ayarları"
+   },
+   "preview_column_header": {
+      "message": "Önizleme"
+   },
+   "preview_load_fail_message": {
+      "message": "Önizleme yüklenemedi"
+   },
+   "preview_settings": {
+      "message": "Önizleme/Sütun Ayarları"
+   },
+   "reverb_effect": {
+      "message": "Reverb"
+   },
+   "sample_rate": {
+      "message": "Örnekleme Hızı:"
+   },
+   "save_button": {
+      "message": "Kaydet"
+   },
+   "select_effect_variate": {
+      "message": "Varyasyonlar için en fazla 3 efekt seçin:"
+   },
+   "selection_effect": {
+      "message": "Seçilen: "
+   },
+   "show_user_group_selector": {
+      "message": "Kullanıcı/Grup seçici göster"
+   },
+   "song_settings": {
+      "message": "Ses"
+   },
+   "status_column_header": {
+      "message": "Durum"
+   },
+   "upload_controls": {
+      "message": "Yükleme Kontrolleri"
+   },
+   "userid": {
+      "message": "Kullanıcı ID"
+   }
+}

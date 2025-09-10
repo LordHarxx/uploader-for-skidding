@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Audio tidak tersedia"
+   },
+   "bandpass_effect": {
+      "message": "Filter Band-Pass"
+   },
+   "chorus_effect": {
+      "message": "Chorus"
+   },
+   "compressor_effect": {
+      "message": "Kompresor"
+   },
+   "delay_effect": {
+      "message": "Delay"
+   },
+   "distortion_effect": {
+      "message": "Distorsi"
+   },
+   "download_button_label": {
+      "message": "Unduh audio"
+   },
+   "download_image_alt": {
+      "message": "Ikon unduh"
+   },
+   "effects_title": {
+      "message": "Efek"
+   },
+   "enable_audio_preview": {
+      "message": "Aktifkan pratinjau audio"
+   },
+   "enable_generated_upload": {
+      "message": "Aktifkan Generator 10 Audio Acak"
+   },
+   "enable_image_preview": {
+      "message": "Aktifkan pratinjau gambar"
+   },
+   "enable_multi_upload": {
+      "message": "Aktifkan unggah ganda"
+   },
+   "enable_preview_column": {
+      "message": "Aktifkan kolom “Pratinjau”"
+   },
+   "enable_status_column": {
+      "message": "Aktifkan kolom “Status”"
+   },
+   "extension_description": {
+      "message": "Permudah proses unggah! Uploader++ memungkinkan Anda mengunggah hingga 10 audio sekaligus di Roblox dan membuat 10 variasi dari 1 file."
+   },
+   "gain_effect": {
+      "message": "Gain Halus"
+   },
+   "generate_upload_button": {
+      "message": "Buat 10 variasi audio"
+   },
+   "grup_id": {
+      "message": "ID grup"
+   },
+   "grupid": {
+      "message": "ID Grup"
+   },
+   "heading": {
+      "message": "Pengaturan Uploader++"
+   },
+   "highpass_effect": {
+      "message": "Filter High-Pass"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Pemantauan otomatis telah dimulai!"
+   },
+   "history_clear_button": {
+      "message": "Bersihkan Riwayat"
+   },
+   "history_clear_confirm": {
+      "message": "Apakah Anda yakin ingin membersihkan semua riwayat?"
+   },
+   "history_clear_error": {
+      "message": "Kesalahan saat membersihkan riwayat: "
+   },
+   "history_clear_success": {
+      "message": "Riwayat berhasil dibersihkan!"
+   },
+   "history_download_button": {
+      "message": "Unduh"
+   },
+   "history_download_error": {
+      "message": "Kesalahan saat mengunduh file: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Gagal mengambil status."
+   },
+   "history_generated_on": {
+      "message": "Dibuat pada: "
+   },
+   "history_load_error": {
+      "message": "Kesalahan saat memuat riwayat: "
+   },
+   "history_login_alert": {
+      "message": "Anda harus masuk ke Roblox untuk memeriksa status audio."
+   },
+   "history_no_records": {
+      "message": "Tidak ada riwayat ditemukan."
+   },
+   "history_no_user_assets_alert": {
+      "message": "Tidak ada aset dari pengguna saat ini yang ditemukan untuk diperbarui."
+   },
+   "history_no_variations": {
+      "message": "Tidak ada variasi ditemukan"
+   },
+   "history_original_file": {
+      "message": "File Asli: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Audio dari akun lain"
+   },
+   "history_page_title": {
+      "message": "Riwayat Generasi"
+   },
+   "history_refresh_status_button": {
+      "message": "Perbarui Status"
+   },
+   "history_reload_button": {
+      "message": "Muat Ulang"
+   },
+   "history_start_monitoring_button": {
+      "message": "Mulai pemantauan"
+   },
+   "history_status_approved": {
+      "message": "Disetujui"
+   },
+   "history_status_check_error": {
+      "message": "Kesalahan memeriksa status"
+   },
+   "history_status_checking": {
+      "message": "Memeriksa..."
+   },
+   "history_status_failed": {
+      "message": "Unggah Gagal"
+   },
+   "history_status_login_required": {
+      "message": "Perlu Login"
+   },
+   "history_status_no_id": {
+      "message": "Tidak ada ID"
+   },
+   "history_status_not_found": {
+      "message": "Tidak ditemukan"
+   },
+   "history_status_other_account": {
+      "message": "Akun Lain"
+   },
+   "history_status_rejected": {
+      "message": "Ditolak"
+   },
+   "history_status_rejected_banned": {
+      "message": "Ditolak/Diblokir"
+   },
+   "history_status_reviewing": {
+      "message": "Sedang ditinjau"
+   },
+   "history_status_unknown": {
+      "message": "Tidak diketahui"
+   },
+   "history_title": {
+      "message": "Riwayat"
+   },
+   "history_update_status": {
+      "message": "Perbarui Status"
+   },
+   "history_updating_status_button": {
+      "message": "Memperbarui..."
+   },
+   "history_variations_count": {
+      "message": "Variasi: "
+   },
+   "lowpass_effect": {
+      "message": "Filter Low-Pass"
+   },
+   "max_effect": {
+      "message": "Maksimal 3 efek!"
+   },
+   "max_render_seconds": {
+      "message": "Waktu Render Maksimum (dtk):"
+   },
+   "multi_upload_button": {
+      "message": "Unggah beberapa audio"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "Lihat riwayat generasi"
+   },
+   "pause_button_label": {
+      "message": "Jeda"
+   },
+   "play_button_label": {
+      "message": "Putar"
+   },
+   "playback_rate_effect": {
+      "message": "Kecepatan Pemutaran"
+   },
+   "player_disabled_reason": {
+      "message": "Pemutar dinonaktifkan"
+   },
+   "popup_title": {
+      "message": "Pengaturan Uploader++"
+   },
+   "preview_column_header": {
+      "message": "Pratinjau"
+   },
+   "preview_load_fail_message": {
+      "message": "Gagal memuat pratinjau"
+   },
+   "preview_settings": {
+      "message": "Pengaturan Pratinjau/Kolom"
+   },
+   "reverb_effect": {
+      "message": "Reverb"
+   },
+   "sample_rate": {
+      "message": "Tingkat Sampel:"
+   },
+   "save_button": {
+      "message": "Simpan"
+   },
+   "select_effect_variate": {
+      "message": "Pilih hingga 3 efek untuk variasi:"
+   },
+   "selection_effect": {
+      "message": "Dipilih: "
+   },
+   "show_user_group_selector": {
+      "message": "Tampilkan pemilih Pengguna/Grup"
+   },
+   "song_settings": {
+      "message": "Audio"
+   },
+   "status_column_header": {
+      "message": "Status"
+   },
+   "upload_controls": {
+      "message": "Kontrol Unggah"
+   },
+   "userid": {
+      "message": "ID Pengguna"
+   }
+}

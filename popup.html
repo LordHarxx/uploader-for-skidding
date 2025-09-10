@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="popup_title"></title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <h1 data-i18n="heading"></h1>
+
+  <section class="history">
+    <h2 data-i18n="history_title"></h2>
+    <button id="open-history-btn" data-i18n="open_history_button"></button>
+  </section>
+
+  <section>
+    <h2 data-i18n="upload_controls"></h2>
+    <label>
+      <input type="checkbox" id="toggle-multi-upload" />
+      <span data-i18n="enable_multi_upload"></span>
+    </label>
+    <label>
+      <input type="checkbox" id="toggle-generated-upload" />
+      <span data-i18n="enable_generated_upload"></span>
+    </label>
+    <label>
+      <input type="checkbox" id="toggle-chooser" />
+      <span data-i18n="show_user_group_selector"></span>
+    </label>
+  </section>
+
+  <section>
+    <h2 data-i18n="preview_settings"></h2>
+    <label>
+      <input type="checkbox" id="toggle-status" />
+      <span data-i18n="enable_status_column"></span>
+    </label>
+    <label>
+      <input type="checkbox" id="toggle-preview-col" />
+      <span data-i18n="enable_preview_column"></span>
+    </label>
+    <label>
+      <input type="checkbox" id="toggle-image-preview" />
+      <span data-i18n="enable_image_preview"></span>
+    </label>
+    <label>
+      <input type="checkbox" id="toggle-audio-preview" />
+      <span data-i18n="enable_audio_preview"></span>
+    </label>
+  </section>
+
+  <section>
+    <h2 data-i18n="song_settings"></h2>
+  
+    <label for="select-sample-rate" data-i18n="sample_rate"></label>
+    <select id="select-sample-rate">
+      <option value="22050">22050 Hz</option>
+      <option value="44100">44100 Hz</option>
+      <option value="48000" selected>48000 Hz</option>
+      <option value="96000">96000 Hz</option>
+    </select>
+  
+    <label for="select-max-seconds" data-i18n="max_render_seconds"></label>
+    <select id="select-max-seconds">
+      <option value="30">30 s</option>
+      <option value="60">60 s</option>
+      <option value="120" selected>120 s</option>
+      <option value="300">300 s</option>
+    </select>
+  </section>
+
+  <section>
+    <h2 data-i18n="effects_title"></h2>
+    <p data-i18n="select_effect_variate"></p>
+    <div class="effects-grid">
+      <label><input type="checkbox" class="effect-cb" value="gain" /> <span data-i18n="gain_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="lowpass" /> <span data-i18n="lowpass_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="highpass" /> <span data-i18n="highpass_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="bandpass" /> <span data-i18n="bandpass_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="playbackRate" /> <span data-i18n="playback_rate_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="reverb" /> <span data-i18n="reverb_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="delay" /> <span data-i18n="delay_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="chorus" /> <span data-i18n="chorus_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="distortion" /> <span data-i18n="distortion_effect"></span></label>
+      <label><input type="checkbox" class="effect-cb" value="compressor" /> <span data-i18n="compressor_effect"></span></label>
+    </div>
+    <div id="effects-counter" style="margin-top: 10px; font-size: 12px; color: #666;" data-i18n="view_selection">
+      <span data-i18n="selection_effect"></span> <span id="selected-count">0</span>/3
+    </div>
+  </section>
+  <script src="popup.js" defer></script>
+</body>
+</html>

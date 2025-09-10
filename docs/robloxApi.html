@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Script Documentation - robloxApi.js</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+h1, h2, h3 { color: #333; }
+code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+.code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+.interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+.script-name { font-weight: bold; color: #005a9c; }
+ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Documentation: <code>robloxApi.js</code></h1>
+<p>
+The <code>robloxApi.js</code> script is a specialized library module created by the Uploader++ developer that serves as the API Abstraction Layer for the extension. Its sole responsibility is to encapsulate all direct interactions with Roblox’s various web APIs, providing simple, reusable functions for other scripts.
+</p>
+<h2>Overview and Main Purpose</h2>
+<p>
+This module is essential to the extension’s architecture because it centralizes all communication logic with Roblox’s servers. Instead of having <code>fetch</code> calls scattered across the codebase, <code>robloxApi.js</code> offers clear, targeted methods for each operation.
+</p>
+<p>The main benefits of this approach are:</p>
+<ul>
+  <li><strong>Maintainability:</strong> If Roblox changes an API endpoint, the update needs to be made in only one place: this file.</li>
+  <li><strong>Code Reuse:</strong> Functions like <code>fetchCsrfToken</code> can be called by multiple operations without duplicating logic.</li>
+  <li><strong>Abstraction:</strong> Consumer scripts (e.g., <code>background.js</code>) don’t need to know the complex details of getting a CSRF token or required headers; they simply call the appropriate function.</li>
+</ul>
+<h3>Key Concept: CSRF Token</h3>
+<p>
+Many functions in this module rely on obtaining a <strong>CSRF (Cross-Site Request Forgery) token</strong>. Roblox requires this security header for any request that changes state (such as uploads). The <code>fetchCsrfToken</code> function implements a robust strategy by trying multiple known endpoints to ensure success.
+</p>
+<hr>
+<h2>Detailed Features (Exported Functions)</h2>
+<div class="code-block">
+  <h4><code>fetchCsrfToken()</code></h4>
+  <pre><code>export async function fetchCsrfToken() { ... }</code></pre>
+  <p>Attempts to obtain a valid CSRF token by making requests to multiple known Roblox endpoints. If one attempt fails, it silently moves on to the next. Throws an error only if none can provide the token, which usually indicates the user is not logged in.</p>
+</div>
+<div class="code-block">
+  <h4><code>getAuthenticatedUser()</code></h4>
+  <pre><code>export async function getAuthenticatedUser() { ... }</code></pre>
+  <p>Makes a call to the <code>/users/authenticated</code> endpoint to retrieve data about the currently logged-in user. Primarily used to get the user ID.</p>
+</div>
+<div class="code-block">
+  <h4><code>getAssetDeliveryUrls(assetIds)</code></h4>
+  <pre><code>export async function getAssetDeliveryUrls(...) { ... }</code></pre>
+  <p>Takes an array of asset IDs and returns the content delivery (CDN) URLs for them. For audio assets, this URL allows the file to be played or downloaded. Requires a CSRF token.</p>
+</div>
+<div class="code-block">
+  <h4><code>getThumbnails(assetIds, size)</code></h4>
+  <pre><code>export async function getThumbnails(...) { ... }</code></pre>
+  <p>Fetches thumbnail data for an array of asset IDs. This function is doubly useful: it provides the thumbnail image URL, and its <code>state</code> field (e.g., 'Completed', 'Blocked') offers a quick way to check the asset’s moderation status.</p>
+</div>
+<div class="code-block">
+  <h4><code>getDevelopAssets(assetIds)</code></h4>
+  <pre><code>export async function getDevelopAssets(...) { ... }</code></pre>
+  <p>Retrieves asset information from Roblox’s development API. Often used as a secondary source for moderation details, sometimes providing more detailed data via the <code>moderationResult</code> object.</p>
+</div>
+<div class="code-block">
+  <h4><code>uploadAudio(name, fileAsBase64, target)</code></h4>
+  <pre><code>export async function uploadAudio(...) { ... }</code></pre>
+  <p>Orchestrates the process of uploading a new audio file. Builds the request payload with the audio name, Base64-encoded content, and optionally the target group ID. It then sends the request to Roblox’s publishing API, including the required CSRF token.</p>
+</div>
+<hr>
+<h2>Interaction with Other Scripts</h2>
+<p>
+<code>robloxApi.js</code> is a pure service module. It does not initiate actions or interact with the UI. It only responds when its functions are called.
+</p>
+<div class="interaction">
+  <h3 class="script-name">background.js</h3>
+  <p><strong>Interaction Type:</strong> Exclusive Consumer</p>
+  <p>
+    The <code>background.js</code> script is the <strong>only</strong> direct consumer of <code>robloxApi.js</code>. This is a critical architectural decision for the extension’s security and operation.
+  </p>
+  <p>
+    The reason is that only the Service Worker (background script) has the necessary permissions for cross-origin requests to <code>roblox.com</code>. Content scripts and extension pages are blocked by the browser.
+  </p>
+  <p>
+    Therefore, the flow is always:
+    <ol>
+      <li>A UI script (such as <code>history.js</code> or <code>content.js</code>) needs data from Roblox.</li>
+      <li>It sends a message to <code>background.js</code>.</li>
+      <li><code>background.js</code> receives the message and calls the appropriate function in <code>robloxApi.js</code>.</li>
+      <li><code>robloxApi.js</code> makes the API call and returns the result to <code>background.js</code>.</li>
+      <li><code>background.js</code> sends the result back to the original requesting script.</li>
+    </ol>
+  </p>
+</div>
+<p>No other script (<code>content.js</code>, <code>history.js</code>, <code>audioPreview.js</code>, <code>popup.js</code>, <code>db.js</code>, <code>row-display-fixer.js</code>) should directly know about or call any function in <code>robloxApi.js</code>. It is an implementation detail of <code>background.js</code>.</p>
+</body>
+</html>

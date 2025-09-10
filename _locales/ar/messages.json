@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "الصوت غير متوفر"
+   },
+   "bandpass_effect": {
+      "message": "مرشح النطاق"
+   },
+   "chorus_effect": {
+      "message": "الكورس"
+   },
+   "compressor_effect": {
+      "message": "الضاغط"
+   },
+   "delay_effect": {
+      "message": "التأخير"
+   },
+   "distortion_effect": {
+      "message": "تشويه"
+   },
+   "download_button_label": {
+      "message": "تنزيل الصوت"
+   },
+   "download_image_alt": {
+      "message": "أيقونة التنزيل"
+   },
+   "effects_title": {
+      "message": "التأثيرات"
+   },
+   "enable_audio_preview": {
+      "message": "تمكين معاينة الصوت"
+   },
+   "enable_generated_upload": {
+      "message": "تمكين مُولِّد 10 ملفات صوتية عشوائية"
+   },
+   "enable_image_preview": {
+      "message": "تمكين معاينة الصور"
+   },
+   "enable_multi_upload": {
+      "message": "تمكين الرفع المتعدد"
+   },
+   "enable_preview_column": {
+      "message": "تمكين عمود \"المعاينة\""
+   },
+   "enable_status_column": {
+      "message": "تمكين عمود \"الحالة\""
+   },
+   "extension_description": {
+      "message": "اجعل الرفع أسهل! يتيح لك Uploader++ رفع ما يصل إلى 10 ملفات صوتية في وقت واحد على Roblox وإنشاء 10 تنويعات من ملف واحد."
+   },
+   "gain_effect": {
+      "message": "زيادة سلسة"
+   },
+   "generate_upload_button": {
+      "message": "إنشاء 10 تنويعات صوتية"
+   },
+   "grup_id": {
+      "message": "معرّف المجموعة"
+   },
+   "grupid": {
+      "message": "معرّف المجموعة"
+   },
+   "heading": {
+      "message": "إعدادات Uploader++"
+   },
+   "highpass_effect": {
+      "message": "مرشح التمرير العالي"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "تم بدء المراقبة التلقائية!"
+   },
+   "history_clear_button": {
+      "message": "مسح السجل"
+   },
+   "history_clear_confirm": {
+      "message": "هل أنت متأكد أنك تريد مسح كل السجل؟"
+   },
+   "history_clear_error": {
+      "message": "خطأ في مسح السجل: "
+   },
+   "history_clear_success": {
+      "message": "تم مسح السجل بنجاح!"
+   },
+   "history_download_button": {
+      "message": "تنزيل"
+   },
+   "history_download_error": {
+      "message": "خطأ في تنزيل الملف: "
+   },
+   "history_fetch_status_failed": {
+      "message": "فشل في جلب الحالة."
+   },
+   "history_generated_on": {
+      "message": "تم الإنشاء في: "
+   },
+   "history_load_error": {
+      "message": "خطأ في تحميل السجل: "
+   },
+   "history_login_alert": {
+      "message": "يجب أن تكون مسجلاً الدخول إلى Roblox للتحقق من حالة الصوت."
+   },
+   "history_no_records": {
+      "message": "لم يتم العثور على سجل."
+   },
+   "history_no_user_assets_alert": {
+      "message": "لم يتم العثور على أصول من المستخدم الحالي للتحديث."
+   },
+   "history_no_variations": {
+      "message": "لم يتم العثور على تنويعات"
+   },
+   "history_original_file": {
+      "message": "الملف الأصلي: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ ملفات صوتية من حساب آخر"
+   },
+   "history_page_title": {
+      "message": "سجل الإنشاء"
+   },
+   "history_refresh_status_button": {
+      "message": "تحديث الحالة"
+   },
+   "history_reload_button": {
+      "message": "إعادة التحميل"
+   },
+   "history_start_monitoring_button": {
+      "message": "بدء المراقبة"
+   },
+   "history_status_approved": {
+      "message": "تمت الموافقة"
+   },
+   "history_status_check_error": {
+      "message": "خطأ في التحقق من الحالة"
+   },
+   "history_status_checking": {
+      "message": "جارٍ التحقق..."
+   },
+   "history_status_failed": {
+      "message": "فشل الرفع"
+   },
+   "history_status_login_required": {
+      "message": "تسجيل الدخول مطلوب"
+   },
+   "history_status_no_id": {
+      "message": "لا يوجد معرّف"
+   },
+   "history_status_not_found": {
+      "message": "غير موجود"
+   },
+   "history_status_other_account": {
+      "message": "حساب آخر"
+   },
+   "history_status_rejected": {
+      "message": "مرفوض"
+   },
+   "history_status_rejected_banned": {
+      "message": "مرفوض/محظور"
+   },
+   "history_status_reviewing": {
+      "message": "قيد المراجعة"
+   },
+   "history_status_unknown": {
+      "message": "غير معروف"
+   },
+   "history_title": {
+      "message": "السجل"
+   },
+   "history_update_status": {
+      "message": "تحديث الحالة"
+   },
+   "history_updating_status_button": {
+      "message": "جارٍ التحديث..."
+   },
+   "history_variations_count": {
+      "message": "عدد التنويعات: "
+   },
+   "lowpass_effect": {
+      "message": "مرشح التمرير المنخفض"
+   },
+   "max_effect": {
+      "message": "الحد الأقصى 3 تأثيرات!"
+   },
+   "max_render_seconds": {
+      "message": "الحد الأقصى لوقت المعالجة (ث):"
+   },
+   "multi_upload_button": {
+      "message": "رفع ملفات صوتية متعددة"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "عرض سجل الإنشاء"
+   },
+   "pause_button_label": {
+      "message": "إيقاف مؤقت"
+   },
+   "play_button_label": {
+      "message": "تشغيل"
+   },
+   "playback_rate_effect": {
+      "message": "سرعة التشغيل"
+   },
+   "player_disabled_reason": {
+      "message": "المشغل معطّل"
+   },
+   "popup_title": {
+      "message": "إعدادات Uploader++"
+   },
+   "preview_column_header": {
+      "message": "المعاينة"
+   },
+   "preview_load_fail_message": {
+      "message": "فشل في تحميل المعاينة"
+   },
+   "preview_settings": {
+      "message": "إعدادات المعاينة/الأعمدة"
+   },
+   "reverb_effect": {
+      "message": "الصدى"
+   },
+   "sample_rate": {
+      "message": "معدل العينة:"
+   },
+   "save_button": {
+      "message": "حفظ"
+   },
+   "select_effect_variate": {
+      "message": "اختر حتى 3 تأثيرات للتنويعات:"
+   },
+   "selection_effect": {
+      "message": "المحدد: "
+   },
+   "show_user_group_selector": {
+      "message": "إظهار محدد المستخدم/المجموعة"
+   },
+   "song_settings": {
+      "message": "الصوت"
+   },
+   "status_column_header": {
+      "message": "الحالة"
+   },
+   "upload_controls": {
+      "message": "عناصر التحكم في الرفع"
+   },
+   "userid": {
+      "message": "معرّف المستخدم"
+   }
+}

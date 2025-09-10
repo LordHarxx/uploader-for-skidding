@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Audio niedostępne"
+   },
+   "bandpass_effect": {
+      "message": "Filtr pasmowy"
+   },
+   "chorus_effect": {
+      "message": "Chór"
+   },
+   "compressor_effect": {
+      "message": "Kompresor"
+   },
+   "delay_effect": {
+      "message": "Opóźnienie"
+   },
+   "distortion_effect": {
+      "message": "Zniekształcenie"
+   },
+   "download_button_label": {
+      "message": "Pobierz audio"
+   },
+   "download_image_alt": {
+      "message": "Ikona pobierania"
+   },
+   "effects_title": {
+      "message": "Efekty"
+   },
+   "enable_audio_preview": {
+      "message": "Włącz podgląd audio"
+   },
+   "enable_generated_upload": {
+      "message": "Włącz generator 10 losowych plików audio"
+   },
+   "enable_image_preview": {
+      "message": "Włącz podgląd obrazu"
+   },
+   "enable_multi_upload": {
+      "message": "Włącz wielokrotne przesyłanie"
+   },
+   "enable_preview_column": {
+      "message": "Włącz kolumnę „Podgląd”"
+   },
+   "enable_status_column": {
+      "message": "Włącz kolumnę „Status”"
+   },
+   "extension_description": {
+      "message": "Ułatwiaj przesyłanie! Uploader++ pozwala przesłać do 10 plików audio jednocześnie na Roblox i utworzyć 10 wariantów z 1 pliku."
+   },
+   "gain_effect": {
+      "message": "Płynny wzrost głośności"
+   },
+   "generate_upload_button": {
+      "message": "Utwórz 10 wariantów audio"
+   },
+   "grup_id": {
+      "message": "ID grupy"
+   },
+   "grupid": {
+      "message": "ID grupy"
+   },
+   "heading": {
+      "message": "Ustawienia Uploader++"
+   },
+   "highpass_effect": {
+      "message": "Filtr górnoprzepustowy"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Automatyczne monitorowanie rozpoczęte!"
+   },
+   "history_clear_button": {
+      "message": "Wyczyść historię"
+   },
+   "history_clear_confirm": {
+      "message": "Czy na pewno chcesz wyczyścić całą historię?"
+   },
+   "history_clear_error": {
+      "message": "Błąd podczas czyszczenia historii: "
+   },
+   "history_clear_success": {
+      "message": "Historia została pomyślnie wyczyszczona!"
+   },
+   "history_download_button": {
+      "message": "Pobierz"
+   },
+   "history_download_error": {
+      "message": "Błąd pobierania pliku: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Nie udało się pobrać statusu."
+   },
+   "history_generated_on": {
+      "message": "Utworzono: "
+   },
+   "history_load_error": {
+      "message": "Błąd podczas ładowania historii: "
+   },
+   "history_login_alert": {
+      "message": "Musisz być zalogowany w Roblox, aby sprawdzić status audio."
+   },
+   "history_no_records": {
+      "message": "Nie znaleziono historii."
+   },
+   "history_no_user_assets_alert": {
+      "message": "Nie znaleziono zasobów od bieżącego użytkownika do aktualizacji."
+   },
+   "history_no_variations": {
+      "message": "Nie znaleziono wariantów"
+   },
+   "history_original_file": {
+      "message": "Oryginalny plik: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Audio z innego konta"
+   },
+   "history_page_title": {
+      "message": "Historia generowania"
+   },
+   "history_refresh_status_button": {
+      "message": "Aktualizuj status"
+   },
+   "history_reload_button": {
+      "message": "Przeładuj"
+   },
+   "history_start_monitoring_button": {
+      "message": "Rozpocznij monitorowanie"
+   },
+   "history_status_approved": {
+      "message": "Zaakceptowano"
+   },
+   "history_status_check_error": {
+      "message": "Błąd podczas sprawdzania statusu"
+   },
+   "history_status_checking": {
+      "message": "Sprawdzanie..."
+   },
+   "history_status_failed": {
+      "message": "Przesyłanie nie powiodło się"
+   },
+   "history_status_login_required": {
+      "message": "Wymagane logowanie"
+   },
+   "history_status_no_id": {
+      "message": "Brak ID"
+   },
+   "history_status_not_found": {
+      "message": "Nie znaleziono"
+   },
+   "history_status_other_account": {
+      "message": "Inne konto"
+   },
+   "history_status_rejected": {
+      "message": "Odrzucono"
+   },
+   "history_status_rejected_banned": {
+      "message": "Odrzucono/Zbanowano"
+   },
+   "history_status_reviewing": {
+      "message": "W trakcie przeglądu"
+   },
+   "history_status_unknown": {
+      "message": "Nieznany"
+   },
+   "history_title": {
+      "message": "Historia"
+   },
+   "history_update_status": {
+      "message": "Aktualizuj status"
+   },
+   "history_updating_status_button": {
+      "message": "Aktualizacja..."
+   },
+   "history_variations_count": {
+      "message": "Wariacje: "
+   },
+   "lowpass_effect": {
+      "message": "Filtr dolnoprzepustowy"
+   },
+   "max_effect": {
+      "message": "Maksymalnie 3 efekty!"
+   },
+   "max_render_seconds": {
+      "message": "Maksymalny czas renderowania (s):"
+   },
+   "multi_upload_button": {
+      "message": "Prześlij wiele plików audio"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "Zobacz historię generowania"
+   },
+   "pause_button_label": {
+      "message": "Pauza"
+   },
+   "play_button_label": {
+      "message": "Odtwórz"
+   },
+   "playback_rate_effect": {
+      "message": "Szybkość odtwarzania"
+   },
+   "player_disabled_reason": {
+      "message": "Odtwarzacz wyłączony"
+   },
+   "popup_title": {
+      "message": "Ustawienia Uploader++"
+   },
+   "preview_column_header": {
+      "message": "Podgląd"
+   },
+   "preview_load_fail_message": {
+      "message": "Nie udało się wczytać podglądu"
+   },
+   "preview_settings": {
+      "message": "Ustawienia podglądu/kolumn"
+   },
+   "reverb_effect": {
+      "message": "Pogłos"
+   },
+   "sample_rate": {
+      "message": "Częstotliwość próbkowania:"
+   },
+   "save_button": {
+      "message": "Zapisz"
+   },
+   "select_effect_variate": {
+      "message": "Wybierz do 3 efektów dla wariantów:"
+   },
+   "selection_effect": {
+      "message": "Wybrane: "
+   },
+   "show_user_group_selector": {
+      "message": "Pokaż selektor użytkownika/grupy"
+   },
+   "song_settings": {
+      "message": "Audio"
+   },
+   "status_column_header": {
+      "message": "Status"
+   },
+   "upload_controls": {
+      "message": "Kontrola przesyłania"
+   },
+   "userid": {
+      "message": "ID użytkownika"
+   }
+}

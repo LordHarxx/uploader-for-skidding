@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Script Documentation - popup.js</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+h1, h2, h3 { color: #333; }
+code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+.code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+.interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+.script-name { font-weight: bold; color: #005a9c; }
+ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Documentation: <code>popup.js</code></h1>
+<p>
+The <code>popup.js</code> script is the logic controller for the extension's pop-up window (defined in <code>popup.html</code>).  
+It serves as the central settings panel for the user, allowing them to customize the extension’s behavior in a simple and intuitive way.
+</p>
+<h2>Overview and Main Purpose</h2>
+<p>
+The main responsibility of <code>popup.js</code> is to act as a bridge between the pop-up’s user interface and Chrome’s settings storage.  
+It does not handle audio processing or API logic; instead, it manages preferences that dictate how other scripts should behave.
+</p>
+<p>Its main functions are:</p>
+<ul>
+  <li><strong>Load and Display Settings:</strong> When the pop-up opens, it reads saved settings from <code>chrome.storage.sync</code> and updates the UI elements (checkboxes, dropdowns) to reflect the current state.</li>
+  <li><strong>Save Settings:</strong> Listens for user interactions with the UI controls and, when a setting changes, saves the new value back to <code>chrome.storage.sync</code>.</li>
+  <li><strong>Manage UI Logic:</strong> Controls dependencies between settings (disabling irrelevant options) and provides visual feedback to the user.</li>
+  <li><strong>Navigation:</strong> Provides an easy access point to the extension’s history page.</li>
+  <li><strong>Internationalization (i18n):</strong> Ensures that the UI text is translated into the user’s language.</li>
+</ul>
+<hr>
+<h2>Detailed Features</h2>
+<h3>1. Loading and Persisting Settings</h3>
+<p>
+The core functionality revolves around the <code>chrome.storage.sync</code> API, which synchronizes settings with the user’s Google account.
+</p>
+<ul>
+  <li><strong>Loading:</strong> On load (<code>DOMContentLoaded</code> event), a call to <code>chrome.storage.sync.get</code> retrieves all saved settings. If a setting is missing, a default value is used. The UI elements are then updated accordingly.</li>
+  <li><strong>Saving:</strong> A helper function <code>bind(element, key)</code> simplifies the save logic. For each UI control, this function attaches a <code>change</code> listener. When triggered, the new value is stored via <code>chrome.storage.sync.set</code>.</li>
+</ul>
+<div class="code-block">
+<pre><code>
+// Load settings when the pop-up opens
+chrome.storage.sync.get({
+  // Object with all keys and their default values
+  multiUploadEnabled: true,
+  imageEnabled: true,
+  // ... etc
+}, prefs => {
+  // Update the UI to reflect loaded preferences
+  multiCb.checked = prefs.multiUploadEnabled;
+  imageCb.checked = prefs.imageEnabled;
+  // ... etc
+});
+
+// "Bind" a checkbox to a storage key
+function bind(cb, key) {
+  cb.addEventListener('change', () => {
+    // When the checkbox changes, save the new value
+    chrome.storage.sync.set({ [key]: cb.checked });
+  });
+}
+</code></pre>
+</div>
+<h3>2. Managing Dependencies and UI Logic</h3>
+<p>
+Some settings depend on others. The script manages these dependencies to give the user a clearer experience.
+</p>
+<ul>
+  <li>The <code>updateDependencies(prefs)</code> function runs after loading the settings. For example, it checks if “Enable Image Preview” (<code>imageEnabled</code>) is disabled. If so, it disables “Enable Status Column” (<code>statusEnabled</code>), since the status column relies on image preview being available.</li>
+  <li>The script also handles audio effect selection, limiting the user to selecting up to three effects. If a fourth is chosen, the selection is reverted and a temporary error message is displayed, improving usability.</li>
+</ul>
+<h3>3. Internationalization (i18n)</h3>
+<p>
+At the end of the script, a <code>DOMContentLoaded</code> listener iterates over all HTML elements with a <code>data-i18n</code> attribute.  
+For each one, it uses <code>chrome.i18n.getMessage(key)</code> to fetch the translated string and set it as the element’s content. This makes the pop-up interface fully translatable.
+</p>
+<h3>4. Navigation to the History Page</h3>
+<p>
+The script adds a click listener to the <code>#open-history-btn</code> button.  
+When clicked, it uses <code>chrome.tabs.create</code> to open <code>history.html</code> in a new tab, serving as the main entry point to the generation history.
+</p>
+<hr>
+<h2>Interaction with Other Scripts</h2>
+<p>
+<code>popup.js</code> primarily acts as a “settings provider,” indirectly influencing other scripts.
+</p>
+<div class="interaction">
+  <h3 class="script-name">popup.html</h3>
+  <p><strong>Interaction Type:</strong> View Controller (DOM)</p>
+  <p>
+    This is the HTML file managed by <code>popup.js</code>. It reads and updates its elements (e.g., checkboxes) based on data from <code>chrome.storage</code>.
+  </p>
+</div>
+<div class="interaction">
+  <h3 class="script-name">content.js and audioPreview.js</h3>
+  <p><strong>Interaction Type:</strong> Indirect (via <code>chrome.storage.sync</code>)</p>
+  <p>
+    This is the most important interaction. <code>popup.js</code> <strong>writes</strong> settings to <code>chrome.storage.sync</code>.  
+    Content scripts like <code>content.js</code> and <code>audioPreview.js</code> <strong>read</strong> these settings to adjust their behavior dynamically. For example:
+  </p>
+  <ul>
+    <li>If the user unchecks “Enable Multi Upload” in the pop-up, <code>content.js</code> detects the change and hides the multi-upload button.</li>
+    <li>If the user changes the “Sample Rate,” <code>content.js</code> uses the new value the next time it generates audio variations.</li>
+    <li>If the user unchecks “Enable Preview Column,” <code>audioPreview.js</code> removes the preview column from Roblox’s table.</li>
+  </ul>
+  <p>This decoupled architecture is efficient: the pop-up doesn’t need to know about the content scripts, and content scripts don’t need to know about the pop-up. They share <code>storage</code> as the single source of truth.</p>
+</div>
+<div class="interaction">
+  <h3 class="script-name">history.html</h3>
+  <p><strong>Interaction Type:</strong> Direct (Navigation)</p>
+  <p>
+    The pop-up includes a button that opens <code>history.html</code> in a new tab when clicked, directly linking to another part of the extension’s interface.
+  </p>
+</div>
+<p><strong>No Interaction:</strong> It’s important to note that <code>popup.js</code> does not directly interact with <code>background.js</code>, <code>db.js</code>, or <code>robloxApi.js</code>.  
+It has no need to call APIs or access the database; its only responsibility is to manage user settings.</p>
+</body>
+</html>

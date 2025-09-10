@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "เสียงไม่พร้อมใช้งาน"
+   },
+   "bandpass_effect": {
+      "message": "ตัวกรองแถบผ่าน"
+   },
+   "chorus_effect": {
+      "message": "คอรัส"
+   },
+   "compressor_effect": {
+      "message": "คอมเพรสเซอร์"
+   },
+   "delay_effect": {
+      "message": "ดีเลย์"
+   },
+   "distortion_effect": {
+      "message": "เสียงเพี้ยน"
+   },
+   "download_button_label": {
+      "message": "ดาวน์โหลดเสียง"
+   },
+   "download_image_alt": {
+      "message": "ไอคอนดาวน์โหลด"
+   },
+   "effects_title": {
+      "message": "เอฟเฟกต์"
+   },
+   "enable_audio_preview": {
+      "message": "เปิดใช้งานตัวอย่างเสียง"
+   },
+   "enable_generated_upload": {
+      "message": "เปิดใช้งานตัวสร้าง 10 ไฟล์เสียงแบบสุ่ม"
+   },
+   "enable_image_preview": {
+      "message": "เปิดใช้งานตัวอย่างภาพ"
+   },
+   "enable_multi_upload": {
+      "message": "เปิดใช้งานการอัปโหลดหลายไฟล์"
+   },
+   "enable_preview_column": {
+      "message": "เปิดใช้งานคอลัมน์ “ตัวอย่าง”"
+   },
+   "enable_status_column": {
+      "message": "เปิดใช้งานคอลัมน์ “สถานะ”"
+   },
+   "extension_description": {
+      "message": "ทำให้การอัปโหลดง่ายขึ้น! Uploader++ ช่วยให้คุณส่งไฟล์เสียงได้สูงสุด 10 ไฟล์พร้อมกันบน Roblox และสร้างตัวแปร 10 แบบจาก 1 ไฟล์"
+   },
+   "gain_effect": {
+      "message": "เพิ่มเสียงเรียบ"
+   },
+   "generate_upload_button": {
+      "message": "สร้างตัวแปรเสียง 10 แบบ"
+   },
+   "grup_id": {
+      "message": "รหัสกลุ่ม"
+   },
+   "grupid": {
+      "message": "รหัสกลุ่ม"
+   },
+   "heading": {
+      "message": "การตั้งค่า Uploader++"
+   },
+   "highpass_effect": {
+      "message": "ตัวกรองสูง"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "เริ่มการติดตามอัตโนมัติแล้ว!"
+   },
+   "history_clear_button": {
+      "message": "ล้างประวัติ"
+   },
+   "history_clear_confirm": {
+      "message": "คุณแน่ใจหรือไม่ว่าต้องการล้างประวัติทั้งหมด?"
+   },
+   "history_clear_error": {
+      "message": "เกิดข้อผิดพลาดในการล้างประวัติ: "
+   },
+   "history_clear_success": {
+      "message": "ล้างประวัติสำเร็จ!"
+   },
+   "history_download_button": {
+      "message": "ดาวน์โหลด"
+   },
+   "history_download_error": {
+      "message": "เกิดข้อผิดพลาดในการดาวน์โหลดไฟล์: "
+   },
+   "history_fetch_status_failed": {
+      "message": "ไม่สามารถดึงสถานะได้"
+   },
+   "history_generated_on": {
+      "message": "สร้างเมื่อ: "
+   },
+   "history_load_error": {
+      "message": "เกิดข้อผิดพลาดในการโหลดประวัติ: "
+   },
+   "history_login_alert": {
+      "message": "คุณต้องเข้าสู่ระบบ Roblox เพื่อตรวจสอบสถานะเสียง"
+   },
+   "history_no_records": {
+      "message": "ไม่พบประวัติ"
+   },
+   "history_no_user_assets_alert": {
+      "message": "ไม่พบสินทรัพย์จากผู้ใช้ปัจจุบันเพื่ออัปเดต"
+   },
+   "history_no_variations": {
+      "message": "ไม่พบตัวแปร"
+   },
+   "history_original_file": {
+      "message": "ไฟล์ต้นฉบับ: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ เสียงจากบัญชีอื่น"
+   },
+   "history_page_title": {
+      "message": "ประวัติการสร้าง"
+   },
+   "history_refresh_status_button": {
+      "message": "อัปเดตสถานะ"
+   },
+   "history_reload_button": {
+      "message": "โหลดใหม่"
+   },
+   "history_start_monitoring_button": {
+      "message": "เริ่มการติดตาม"
+   },
+   "history_status_approved": {
+      "message": "อนุมัติแล้ว"
+   },
+   "history_status_check_error": {
+      "message": "เกิดข้อผิดพลาดในการตรวจสอบสถานะ"
+   },
+   "history_status_checking": {
+      "message": "กำลังตรวจสอบ..."
+   },
+   "history_status_failed": {
+      "message": "การอัปโหลดล้มเหลว"
+   },
+   "history_status_login_required": {
+      "message": "ต้องเข้าสู่ระบบ"
+   },
+   "history_status_no_id": {
+      "message": "ไม่มี ID"
+   },
+   "history_status_not_found": {
+      "message": "ไม่พบ"
+   },
+   "history_status_other_account": {
+      "message": "บัญชีอื่น"
+   },
+   "history_status_rejected": {
+      "message": "ถูกปฏิเสธ"
+   },
+   "history_status_rejected_banned": {
+      "message": "ถูกปฏิเสธ/ถูกแบน"
+   },
+   "history_status_reviewing": {
+      "message": "กำลังตรวจสอบ"
+   },
+   "history_status_unknown": {
+      "message": "ไม่ทราบ"
+   },
+   "history_title": {
+      "message": "ประวัติ"
+   },
+   "history_update_status": {
+      "message": "อัปเดตสถานะ"
+   },
+   "history_updating_status_button": {
+      "message": "กำลังอัปเดต..."
+   },
+   "history_variations_count": {
+      "message": "ตัวแปร: "
+   },
+   "lowpass_effect": {
+      "message": "ตัวกรองต่ำ"
+   },
+   "max_effect": {
+      "message": "สูงสุด 3 เอฟเฟกต์!"
+   },
+   "max_render_seconds": {
+      "message": "เวลาประมวลผลสูงสุด (วินาที):"
+   },
+   "multi_upload_button": {
+      "message": "อัปโหลดหลายไฟล์เสียง"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "ดูประวัติการสร้าง"
+   },
+   "pause_button_label": {
+      "message": "หยุดชั่วคราว"
+   },
+   "play_button_label": {
+      "message": "เล่น"
+   },
+   "playback_rate_effect": {
+      "message": "ความเร็วการเล่น"
+   },
+   "player_disabled_reason": {
+      "message": "ผู้เล่นถูกปิดใช้งาน"
+   },
+   "popup_title": {
+      "message": "การตั้งค่า Uploader++"
+   },
+   "preview_column_header": {
+      "message": "ตัวอย่าง"
+   },
+   "preview_load_fail_message": {
+      "message": "ไม่สามารถโหลดตัวอย่าง"
+   },
+   "preview_settings": {
+      "message": "การตั้งค่าตัวอย่าง/คอลัมน์"
+   },
+   "reverb_effect": {
+      "message": "ก้อง"
+   },
+   "sample_rate": {
+      "message": "อัตราตัวอย่าง:"
+   },
+   "save_button": {
+      "message": "บันทึก"
+   },
+   "select_effect_variate": {
+      "message": "เลือกเอฟเฟกต์สูงสุด 3 แบบสำหรับตัวแปร:"
+   },
+   "selection_effect": {
+      "message": "เลือก: "
+   },
+   "show_user_group_selector": {
+      "message": "แสดงตัวเลือกผู้ใช้/กลุ่ม"
+   },
+   "song_settings": {
+      "message": "เสียง"
+   },
+   "status_column_header": {
+      "message": "สถานะ"
+   },
+   "upload_controls": {
+      "message": "การควบคุมการอัปโหลด"
+   },
+   "userid": {
+      "message": "รหัสผู้ใช้"
+   }
+}

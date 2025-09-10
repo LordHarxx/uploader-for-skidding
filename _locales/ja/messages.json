@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "音声は利用できません"
+   },
+   "bandpass_effect": {
+      "message": "バンドパスフィルター"
+   },
+   "chorus_effect": {
+      "message": "コーラス"
+   },
+   "compressor_effect": {
+      "message": "コンプレッサー"
+   },
+   "delay_effect": {
+      "message": "ディレイ"
+   },
+   "distortion_effect": {
+      "message": "ディストーション"
+   },
+   "download_button_label": {
+      "message": "オーディオをダウンロード"
+   },
+   "download_image_alt": {
+      "message": "ダウンロードアイコン"
+   },
+   "effects_title": {
+      "message": "エフェクト"
+   },
+   "enable_audio_preview": {
+      "message": "音声プレビューを有効にする"
+   },
+   "enable_generated_upload": {
+      "message": "10個のランダム音声ジェネレーターを有効にする"
+   },
+   "enable_image_preview": {
+      "message": "画像プレビューを有効にする"
+   },
+   "enable_multi_upload": {
+      "message": "複数アップロードを有効にする"
+   },
+   "enable_preview_column": {
+      "message": "「プレビュー」列を有効にする"
+   },
+   "enable_status_column": {
+      "message": "「ステータス」列を有効にする"
+   },
+   "extension_description": {
+      "message": "アップロードを簡単に！Uploader++ を使えば、ロブロックスで最大 10 件のオーディオを一度に送信でき、1 つのオーディオから 10 種類のバリエーションを作成できます。"
+   },
+   "gain_effect": {
+      "message": "スムーズゲイン"
+   },
+   "generate_upload_button": {
+      "message": "音声のバリエーションを10個生成"
+   },
+   "grup_id": {
+      "message": "グループID"
+   },
+   "grupid": {
+      "message": "グループID"
+   },
+   "heading": {
+      "message": "Uploader++ 設定"
+   },
+   "highpass_effect": {
+      "message": "ハイパスフィルター"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "自動監視が開始されました！"
+   },
+   "history_clear_button": {
+      "message": "履歴をクリア"
+   },
+   "history_clear_confirm": {
+      "message": "本当にすべての履歴をクリアしますか？"
+   },
+   "history_clear_error": {
+      "message": "履歴のクリアエラー: "
+   },
+   "history_clear_success": {
+      "message": "履歴が正常にクリアされました！"
+   },
+   "history_download_button": {
+      "message": "ダウンロード"
+   },
+   "history_download_error": {
+      "message": "ファイルのダウンロードエラー: "
+   },
+   "history_fetch_status_failed": {
+      "message": "ステータス取得に失敗しました。"
+   },
+   "history_generated_on": {
+      "message": "生成日: "
+   },
+   "history_load_error": {
+      "message": "履歴の読み込み中にエラーが発生しました: "
+   },
+   "history_login_alert": {
+      "message": "オーディオのステータスを確認するには、Robloxにログインする必要があります。"
+   },
+   "history_no_records": {
+      "message": "履歴が見つかりません。"
+   },
+   "history_no_user_assets_alert": {
+      "message": "更新する現在のユーザーのアセットが見つかりません。"
+   },
+   "history_no_variations": {
+      "message": "バリエーションが見つかりません"
+   },
+   "history_original_file": {
+      "message": "元のファイル: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ 他のアカウントのオーディオ"
+   },
+   "history_page_title": {
+      "message": "生成履歴"
+   },
+   "history_refresh_status_button": {
+      "message": "ステータス更新"
+   },
+   "history_reload_button": {
+      "message": "再読み込み"
+   },
+   "history_start_monitoring_button": {
+      "message": "監視を開始"
+   },
+   "history_status_approved": {
+      "message": "承認済み"
+   },
+   "history_status_check_error": {
+      "message": "ステータス確認エラー"
+   },
+   "history_status_checking": {
+      "message": "確認中..."
+   },
+   "history_status_failed": {
+      "message": "アップロード失敗"
+   },
+   "history_status_login_required": {
+      "message": "ログインが必要です"
+   },
+   "history_status_no_id": {
+      "message": "IDなし"
+   },
+   "history_status_not_found": {
+      "message": "見つかりません"
+   },
+   "history_status_other_account": {
+      "message": "別のアカウント"
+   },
+   "history_status_rejected": {
+      "message": "拒否されました"
+   },
+   "history_status_rejected_banned": {
+      "message": "拒否/禁止"
+   },
+   "history_status_reviewing": {
+      "message": "レビュー中"
+   },
+   "history_status_unknown": {
+      "message": "不明"
+   },
+   "history_title": {
+      "message": "履歴"
+   },
+   "history_update_status": {
+      "message": "ステータス更新"
+   },
+   "history_updating_status_button": {
+      "message": "更新中..."
+   },
+   "history_variations_count": {
+      "message": "バリエーション: "
+   },
+   "lowpass_effect": {
+      "message": "ローパスフィルター"
+   },
+   "max_effect": {
+      "message": "最大3つのエフェクトまで！"
+   },
+   "max_render_seconds": {
+      "message": "最大レンダリング時間（秒）："
+   },
+   "multi_upload_button": {
+      "message": "複数の音声をアップロード"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "生成履歴を表示する"
+   },
+   "pause_button_label": {
+      "message": "一時停止"
+   },
+   "play_button_label": {
+      "message": "再生"
+   },
+   "playback_rate_effect": {
+      "message": "再生速度"
+   },
+   "player_disabled_reason": {
+      "message": "プレーヤーが無効化されています"
+   },
+   "popup_title": {
+      "message": "Uploader++ 設定"
+   },
+   "preview_column_header": {
+      "message": "プレビュー"
+   },
+   "preview_load_fail_message": {
+      "message": "プレビューの読み込みに失敗しました"
+   },
+   "preview_settings": {
+      "message": "プレビュー/列の設定"
+   },
+   "reverb_effect": {
+      "message": "リバーブ"
+   },
+   "sample_rate": {
+      "message": "サンプリングレート："
+   },
+   "save_button": {
+      "message": "保存"
+   },
+   "select_effect_variate": {
+      "message": "バリエーションに最大3つのエフェクトを選択してください："
+   },
+   "selection_effect": {
+      "message": "選択済み："
+   },
+   "show_user_group_selector": {
+      "message": "ユーザー/グループセレクターを表示"
+   },
+   "song_settings": {
+      "message": "オーディオ"
+   },
+   "status_column_header": {
+      "message": "ステータス"
+   },
+   "upload_controls": {
+      "message": "アップロード設定"
+   },
+   "userid": {
+      "message": "ユーザーID"
+   }
+}

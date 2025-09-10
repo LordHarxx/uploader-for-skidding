@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Audio non disponibile"
+   },
+   "bandpass_effect": {
+      "message": "Filtro Passa Banda"
+   },
+   "chorus_effect": {
+      "message": "Coro"
+   },
+   "compressor_effect": {
+      "message": "Compressore"
+   },
+   "delay_effect": {
+      "message": "Ritardo (Delay)"
+   },
+   "distortion_effect": {
+      "message": "Distorsione"
+   },
+   "download_button_label": {
+      "message": "Scarica audio"
+   },
+   "download_image_alt": {
+      "message": "Icona di download"
+   },
+   "effects_title": {
+      "message": "Effetti"
+   },
+   "enable_audio_preview": {
+      "message": "Abilita anteprima audio"
+   },
+   "enable_generated_upload": {
+      "message": "Abilita Generatore di 10 Audio Variati"
+   },
+   "enable_image_preview": {
+      "message": "Abilita anteprima immagine"
+   },
+   "enable_multi_upload": {
+      "message": "Abilita caricamenti multipli"
+   },
+   "enable_preview_column": {
+      "message": "Abilita colonna “Anteprima”"
+   },
+   "enable_status_column": {
+      "message": "Abilita colonna “Stato”"
+   },
+   "extension_description": {
+      "message": "Rendi più facili i tuoi upload! Uploader++ ti permette di inviare fino a 10 audio simultaneamente su Roblox con pochi clic, e creare 10 variazioni audio da 1."
+   },
+   "gain_effect": {
+      "message": "Guadagno Morbido"
+   },
+   "generate_upload_button": {
+      "message": "Genera 10 variazioni audio"
+   },
+   "grup_id": {
+      "message": "ID del gruppo"
+   },
+   "grupid": {
+      "message": "ID Gruppo"
+   },
+   "heading": {
+      "message": "Impostazioni di Uploader++"
+   },
+   "highpass_effect": {
+      "message": "Filtro Passa Alto"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Il monitoraggio automatico è iniziato!"
+   },
+   "history_clear_button": {
+      "message": "Pulisci cronologia"
+   },
+   "history_clear_confirm": {
+      "message": "Sei sicuro di voler cancellare tutta la cronologia?"
+   },
+   "history_clear_error": {
+      "message": "Errore durante la cancellazione della cronologia: "
+   },
+   "history_clear_success": {
+      "message": "Cronologia cancellata con successo!"
+   },
+   "history_download_button": {
+      "message": "Scarica"
+   },
+   "history_download_error": {
+      "message": "Errore durante il download del file: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Recupero dello stato non riuscito."
+   },
+   "history_generated_on": {
+      "message": "Generato il: "
+   },
+   "history_load_error": {
+      "message": "Errore durante il caricamento della cronologia: "
+   },
+   "history_login_alert": {
+      "message": "Devi essere loggato in Roblox per verificare lo stato dell’audio."
+   },
+   "history_no_records": {
+      "message": "Nessuna cronologia trovata."
+   },
+   "history_no_user_assets_alert": {
+      "message": "Nessuna risorsa dell'utente corrente trovata da aggiornare."
+   },
+   "history_no_variations": {
+      "message": "Nessuna variazione trovata"
+   },
+   "history_original_file": {
+      "message": "File originale: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Audio di un altro account"
+   },
+   "history_page_title": {
+      "message": "Cronologia di Generazione"
+   },
+   "history_refresh_status_button": {
+      "message": "Aggiorna stato"
+   },
+   "history_reload_button": {
+      "message": "Ricarica"
+   },
+   "history_start_monitoring_button": {
+      "message": "Avvia monitoraggio"
+   },
+   "history_status_approved": {
+      "message": "Approvato"
+   },
+   "history_status_check_error": {
+      "message": "Errore durante il controllo dello stato"
+   },
+   "history_status_checking": {
+      "message": "Verifica in corso..."
+   },
+   "history_status_failed": {
+      "message": "Upload non riuscito"
+   },
+   "history_status_login_required": {
+      "message": "Accesso richiesto"
+   },
+   "history_status_no_id": {
+      "message": "Nessun ID"
+   },
+   "history_status_not_found": {
+      "message": "Non trovato"
+   },
+   "history_status_other_account": {
+      "message": "Altro account"
+   },
+   "history_status_rejected": {
+      "message": "Rifiutato"
+   },
+   "history_status_rejected_banned": {
+      "message": "Rifiutato/Bannato"
+   },
+   "history_status_reviewing": {
+      "message": "In revisione"
+   },
+   "history_status_unknown": {
+      "message": "Sconosciuto"
+   },
+   "history_title": {
+      "message": "Cronologia"
+   },
+   "history_update_status": {
+      "message": "Aggiorna stato"
+   },
+   "history_updating_status_button": {
+      "message": "Aggiornamento in corso..."
+   },
+   "history_variations_count": {
+      "message": "Variazioni: "
+   },
+   "lowpass_effect": {
+      "message": "Filtro Passa Basso"
+   },
+   "max_effect": {
+      "message": "Massimo 3 effetti!"
+   },
+   "max_render_seconds": {
+      "message": "Tempo Massimo di Rendering (s):"
+   },
+   "multi_upload_button": {
+      "message": "Carica più file audio"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "Mostra la cronologia della generazione"
+   },
+   "pause_button_label": {
+      "message": "Pausa"
+   },
+   "play_button_label": {
+      "message": "Riproduci"
+   },
+   "playback_rate_effect": {
+      "message": "Velocità di Riproduzione"
+   },
+   "player_disabled_reason": {
+      "message": "Lettore disabilitato"
+   },
+   "popup_title": {
+      "message": "Impostazioni di Uploader++"
+   },
+   "preview_column_header": {
+      "message": "Anteprima"
+   },
+   "preview_load_fail_message": {
+      "message": "Caricamento dell'anteprima non riuscito"
+   },
+   "preview_settings": {
+      "message": "Impostazioni anteprima/colonne"
+   },
+   "reverb_effect": {
+      "message": "Riverbero"
+   },
+   "sample_rate": {
+      "message": "Frequenza di Campionamento:"
+   },
+   "save_button": {
+      "message": "Salva"
+   },
+   "select_effect_variate": {
+      "message": "Seleziona fino a 3 effetti per le variazioni:"
+   },
+   "selection_effect": {
+      "message": "Selezionati: "
+   },
+   "show_user_group_selector": {
+      "message": "Mostra selettore Utente/Gruppo"
+   },
+   "song_settings": {
+      "message": "Audio"
+   },
+   "status_column_header": {
+      "message": "Stato"
+   },
+   "upload_controls": {
+      "message": "Controlli di caricamento"
+   },
+   "userid": {
+      "message": "ID Utente"
+   }
+}

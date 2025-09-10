@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "音频不可用"
+   },
+   "bandpass_effect": {
+      "message": "带通滤波器"
+   },
+   "chorus_effect": {
+      "message": "合唱"
+   },
+   "compressor_effect": {
+      "message": "压缩器"
+   },
+   "delay_effect": {
+      "message": "延迟"
+   },
+   "distortion_effect": {
+      "message": "失真"
+   },
+   "download_button_label": {
+      "message": "下载音频"
+   },
+   "download_image_alt": {
+      "message": "下载图标"
+   },
+   "effects_title": {
+      "message": "效果"
+   },
+   "enable_audio_preview": {
+      "message": "启用音频预览"
+   },
+   "enable_generated_upload": {
+      "message": "启用 10 个随机音频生成器"
+   },
+   "enable_image_preview": {
+      "message": "启用图片预览"
+   },
+   "enable_multi_upload": {
+      "message": "启用多文件上传"
+   },
+   "enable_preview_column": {
+      "message": "启用“预览”列"
+   },
+   "enable_status_column": {
+      "message": "启用“状态”列"
+   },
+   "extension_description": {
+      "message": "让上传更简单！Uploader++ 可在 Roblox 一次上传最多 10 个音频，并从 1 个音频生成 10 个变体。"
+   },
+   "gain_effect": {
+      "message": "平滑增益"
+   },
+   "generate_upload_button": {
+      "message": "生成 10 个音频变体"
+   },
+   "grup_id": {
+      "message": "群组 ID"
+   },
+   "grupid": {
+      "message": "群组 ID"
+   },
+   "heading": {
+      "message": "Uploader++ 设置"
+   },
+   "highpass_effect": {
+      "message": "高通滤波器"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "自动监控已开始！"
+   },
+   "history_clear_button": {
+      "message": "清除历史"
+   },
+   "history_clear_confirm": {
+      "message": "确定要清除所有历史记录吗？"
+   },
+   "history_clear_error": {
+      "message": "清除历史记录时出错： "
+   },
+   "history_clear_success": {
+      "message": "历史记录已成功清除！"
+   },
+   "history_download_button": {
+      "message": "下载"
+   },
+   "history_download_error": {
+      "message": "下载文件时出错： "
+   },
+   "history_fetch_status_failed": {
+      "message": "获取状态失败。"
+   },
+   "history_generated_on": {
+      "message": "生成时间： "
+   },
+   "history_load_error": {
+      "message": "加载历史记录时出错： "
+   },
+   "history_login_alert": {
+      "message": "需要登录 Roblox 才能查看音频状态。"
+   },
+   "history_no_records": {
+      "message": "未找到历史记录。"
+   },
+   "history_no_user_assets_alert": {
+      "message": "未找到可更新的当前用户资产。"
+   },
+   "history_no_variations": {
+      "message": "未找到变体"
+   },
+   "history_original_file": {
+      "message": "原始文件： "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ 其他账户的音频"
+   },
+   "history_page_title": {
+      "message": "生成历史"
+   },
+   "history_refresh_status_button": {
+      "message": "更新状态"
+   },
+   "history_reload_button": {
+      "message": "重新加载"
+   },
+   "history_start_monitoring_button": {
+      "message": "开始监控"
+   },
+   "history_status_approved": {
+      "message": "已批准"
+   },
+   "history_status_check_error": {
+      "message": "检查状态时出错"
+   },
+   "history_status_checking": {
+      "message": "检查中..."
+   },
+   "history_status_failed": {
+      "message": "上传失败"
+   },
+   "history_status_login_required": {
+      "message": "需要登录"
+   },
+   "history_status_no_id": {
+      "message": "无 ID"
+   },
+   "history_status_not_found": {
+      "message": "未找到"
+   },
+   "history_status_other_account": {
+      "message": "其他账户"
+   },
+   "history_status_rejected": {
+      "message": "已拒绝"
+   },
+   "history_status_rejected_banned": {
+      "message": "已拒绝/已封禁"
+   },
+   "history_status_reviewing": {
+      "message": "审核中"
+   },
+   "history_status_unknown": {
+      "message": "未知"
+   },
+   "history_title": {
+      "message": "历史"
+   },
+   "history_update_status": {
+      "message": "更新状态"
+   },
+   "history_updating_status_button": {
+      "message": "更新中..."
+   },
+   "history_variations_count": {
+      "message": "变体数： "
+   },
+   "lowpass_effect": {
+      "message": "低通滤波器"
+   },
+   "max_effect": {
+      "message": "最多 3 个效果！"
+   },
+   "max_render_seconds": {
+      "message": "最大渲染时间（秒）："
+   },
+   "multi_upload_button": {
+      "message": "上传多个音频"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "查看生成历史"
+   },
+   "pause_button_label": {
+      "message": "暂停"
+   },
+   "play_button_label": {
+      "message": "播放"
+   },
+   "playback_rate_effect": {
+      "message": "播放速度"
+   },
+   "player_disabled_reason": {
+      "message": "播放器已禁用"
+   },
+   "popup_title": {
+      "message": "Uploader++ 设置"
+   },
+   "preview_column_header": {
+      "message": "预览"
+   },
+   "preview_load_fail_message": {
+      "message": "预览加载失败"
+   },
+   "preview_settings": {
+      "message": "预览/列 设置"
+   },
+   "reverb_effect": {
+      "message": "混响"
+   },
+   "sample_rate": {
+      "message": "采样率："
+   },
+   "save_button": {
+      "message": "保存"
+   },
+   "select_effect_variate": {
+      "message": "为变体选择最多 3 个效果："
+   },
+   "selection_effect": {
+      "message": "已选择： "
+   },
+   "show_user_group_selector": {
+      "message": "显示 用户/群组 选择器"
+   },
+   "song_settings": {
+      "message": "音频"
+   },
+   "status_column_header": {
+      "message": "状态"
+   },
+   "upload_controls": {
+      "message": "上传控制"
+   },
+   "userid": {
+      "message": "用户 ID"
+   }
+}

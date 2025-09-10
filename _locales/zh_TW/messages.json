@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "音訊不可用"
+   },
+   "bandpass_effect": {
+      "message": "帶通濾波器"
+   },
+   "chorus_effect": {
+      "message": "合唱"
+   },
+   "compressor_effect": {
+      "message": "壓縮器"
+   },
+   "delay_effect": {
+      "message": "延遲"
+   },
+   "distortion_effect": {
+      "message": "失真"
+   },
+   "download_button_label": {
+      "message": "下載音訊"
+   },
+   "download_image_alt": {
+      "message": "下載圖示"
+   },
+   "effects_title": {
+      "message": "效果"
+   },
+   "enable_audio_preview": {
+      "message": "啟用音訊預覽"
+   },
+   "enable_generated_upload": {
+      "message": "啟用 10 個隨機音訊產生器"
+   },
+   "enable_image_preview": {
+      "message": "啟用圖片預覽"
+   },
+   "enable_multi_upload": {
+      "message": "啟用多重上傳"
+   },
+   "enable_preview_column": {
+      "message": "啟用「預覽」欄"
+   },
+   "enable_status_column": {
+      "message": "啟用「狀態」欄"
+   },
+   "extension_description": {
+      "message": "讓上傳更輕鬆！Uploader++ 可一次在 Roblox 上傳最多 10 個音訊，並從 1 個檔案產生 10 種變化。"
+   },
+   "gain_effect": {
+      "message": "平滑增益"
+   },
+   "generate_upload_button": {
+      "message": "產生 10 種音訊變化"
+   },
+   "grup_id": {
+      "message": "群組 ID"
+   },
+   "grupid": {
+      "message": "群組 ID"
+   },
+   "heading": {
+      "message": "Uploader++ 設定"
+   },
+   "highpass_effect": {
+      "message": "高通濾波器"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "自動監控已開始！"
+   },
+   "history_clear_button": {
+      "message": "清除歷史記錄"
+   },
+   "history_clear_confirm": {
+      "message": "確定要清除所有歷史記錄嗎？"
+   },
+   "history_clear_error": {
+      "message": "清除歷史記錄時發生錯誤："
+   },
+   "history_clear_success": {
+      "message": "歷史記錄已成功清除！"
+   },
+   "history_download_button": {
+      "message": "下載"
+   },
+   "history_download_error": {
+      "message": "下載檔案時發生錯誤："
+   },
+   "history_fetch_status_failed": {
+      "message": "取得狀態失敗。"
+   },
+   "history_generated_on": {
+      "message": "產生於："
+   },
+   "history_load_error": {
+      "message": "載入歷史記錄時發生錯誤："
+   },
+   "history_login_alert": {
+      "message": "您必須登入 Roblox 才能檢查音訊狀態。"
+   },
+   "history_no_records": {
+      "message": "未找到歷史記錄。"
+   },
+   "history_no_user_assets_alert": {
+      "message": "未找到當前使用者的資產可供更新。"
+   },
+   "history_no_variations": {
+      "message": "未找到變化"
+   },
+   "history_original_file": {
+      "message": "原始檔案："
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ 來自其他帳號的音訊"
+   },
+   "history_page_title": {
+      "message": "產生歷史記錄"
+   },
+   "history_refresh_status_button": {
+      "message": "更新狀態"
+   },
+   "history_reload_button": {
+      "message": "重新載入"
+   },
+   "history_start_monitoring_button": {
+      "message": "開始監控"
+   },
+   "history_status_approved": {
+      "message": "已核准"
+   },
+   "history_status_check_error": {
+      "message": "檢查狀態時發生錯誤"
+   },
+   "history_status_checking": {
+      "message": "檢查中..."
+   },
+   "history_status_failed": {
+      "message": "上傳失敗"
+   },
+   "history_status_login_required": {
+      "message": "需要登入"
+   },
+   "history_status_no_id": {
+      "message": "無 ID"
+   },
+   "history_status_not_found": {
+      "message": "未找到"
+   },
+   "history_status_other_account": {
+      "message": "其他帳號"
+   },
+   "history_status_rejected": {
+      "message": "已拒絕"
+   },
+   "history_status_rejected_banned": {
+      "message": "已拒絕/封禁"
+   },
+   "history_status_reviewing": {
+      "message": "審核中"
+   },
+   "history_status_unknown": {
+      "message": "未知"
+   },
+   "history_title": {
+      "message": "歷史記錄"
+   },
+   "history_update_status": {
+      "message": "更新狀態"
+   },
+   "history_updating_status_button": {
+      "message": "更新中..."
+   },
+   "history_variations_count": {
+      "message": "變化數："
+   },
+   "lowpass_effect": {
+      "message": "低通濾波器"
+   },
+   "max_effect": {
+      "message": "最多可選 3 種效果！"
+   },
+   "max_render_seconds": {
+      "message": "最長處理時間 (秒)："
+   },
+   "multi_upload_button": {
+      "message": "上傳多個音訊"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "查看產生歷史記錄"
+   },
+   "pause_button_label": {
+      "message": "暫停"
+   },
+   "play_button_label": {
+      "message": "播放"
+   },
+   "playback_rate_effect": {
+      "message": "播放速度"
+   },
+   "player_disabled_reason": {
+      "message": "播放器已停用"
+   },
+   "popup_title": {
+      "message": "Uploader++ 設定"
+   },
+   "preview_column_header": {
+      "message": "預覽"
+   },
+   "preview_load_fail_message": {
+      "message": "載入預覽失敗"
+   },
+   "preview_settings": {
+      "message": "預覽/欄位設定"
+   },
+   "reverb_effect": {
+      "message": "混響"
+   },
+   "sample_rate": {
+      "message": "取樣率："
+   },
+   "save_button": {
+      "message": "儲存"
+   },
+   "select_effect_variate": {
+      "message": "為變化選擇最多 3 種效果："
+   },
+   "selection_effect": {
+      "message": "已選擇："
+   },
+   "show_user_group_selector": {
+      "message": "顯示使用者/群組選擇器"
+   },
+   "song_settings": {
+      "message": "音訊"
+   },
+   "status_column_header": {
+      "message": "狀態"
+   },
+   "upload_controls": {
+      "message": "上傳控制"
+   },
+   "userid": {
+      "message": "使用者 ID"
+   }
+}

@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "Âm thanh không khả dụng"
+   },
+   "bandpass_effect": {
+      "message": "Bộ lọc thông dải"
+   },
+   "chorus_effect": {
+      "message": "Hợp xướng"
+   },
+   "compressor_effect": {
+      "message": "Bộ nén"
+   },
+   "delay_effect": {
+      "message": "Độ trễ"
+   },
+   "distortion_effect": {
+      "message": "Biến dạng"
+   },
+   "download_button_label": {
+      "message": "Tải xuống âm thanh"
+   },
+   "download_image_alt": {
+      "message": "Biểu tượng tải xuống"
+   },
+   "effects_title": {
+      "message": "Hiệu ứng"
+   },
+   "enable_audio_preview": {
+      "message": "Bật xem trước âm thanh"
+   },
+   "enable_generated_upload": {
+      "message": "Bật Bộ tạo 10 âm thanh ngẫu nhiên"
+   },
+   "enable_image_preview": {
+      "message": "Bật xem trước hình ảnh"
+   },
+   "enable_multi_upload": {
+      "message": "Bật tải lên nhiều file"
+   },
+   "enable_preview_column": {
+      "message": "Bật cột “Xem trước”"
+   },
+   "enable_status_column": {
+      "message": "Bật cột “Trạng thái”"
+   },
+   "extension_description": {
+      "message": "Giúp việc tải lên dễ dàng hơn! Uploader++ cho phép bạn tải lên tối đa 10 âm thanh cùng lúc trên Roblox và tạo 10 biến thể từ 1 file."
+   },
+   "gain_effect": {
+      "message": "Tăng âm thanh mượt"
+   },
+   "generate_upload_button": {
+      "message": "Tạo 10 biến thể âm thanh"
+   },
+   "grup_id": {
+      "message": "ID nhóm"
+   },
+   "grupid": {
+      "message": "ID Nhóm"
+   },
+   "heading": {
+      "message": "Cài đặt Uploader++"
+   },
+   "highpass_effect": {
+      "message": "Bộ lọc thông cao"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "Đã bắt đầu giám sát tự động!"
+   },
+   "history_clear_button": {
+      "message": "Xóa lịch sử"
+   },
+   "history_clear_confirm": {
+      "message": "Bạn có chắc muốn xóa tất cả lịch sử không?"
+   },
+   "history_clear_error": {
+      "message": "Lỗi khi xóa lịch sử: "
+   },
+   "history_clear_success": {
+      "message": "Xóa lịch sử thành công!"
+   },
+   "history_download_button": {
+      "message": "Tải xuống"
+   },
+   "history_download_error": {
+      "message": "Lỗi khi tải file: "
+   },
+   "history_fetch_status_failed": {
+      "message": "Không thể lấy trạng thái."
+   },
+   "history_generated_on": {
+      "message": "Được tạo vào: "
+   },
+   "history_load_error": {
+      "message": "Lỗi tải lịch sử: "
+   },
+   "history_login_alert": {
+      "message": "Bạn cần đăng nhập Roblox để kiểm tra trạng thái âm thanh."
+   },
+   "history_no_records": {
+      "message": "Không tìm thấy lịch sử."
+   },
+   "history_no_user_assets_alert": {
+      "message": "Không tìm thấy tài nguyên của người dùng hiện tại để cập nhật."
+   },
+   "history_no_variations": {
+      "message": "Không tìm thấy biến thể"
+   },
+   "history_original_file": {
+      "message": "File gốc: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ Âm thanh từ tài khoản khác"
+   },
+   "history_page_title": {
+      "message": "Lịch sử tạo"
+   },
+   "history_refresh_status_button": {
+      "message": "Cập nhật trạng thái"
+   },
+   "history_reload_button": {
+      "message": "Tải lại"
+   },
+   "history_start_monitoring_button": {
+      "message": "Bắt đầu giám sát"
+   },
+   "history_status_approved": {
+      "message": "Đã phê duyệt"
+   },
+   "history_status_check_error": {
+      "message": "Lỗi kiểm tra trạng thái"
+   },
+   "history_status_checking": {
+      "message": "Đang kiểm tra..."
+   },
+   "history_status_failed": {
+      "message": "Tải lên thất bại"
+   },
+   "history_status_login_required": {
+      "message": "Cần đăng nhập"
+   },
+   "history_status_no_id": {
+      "message": "Không có ID"
+   },
+   "history_status_not_found": {
+      "message": "Không tìm thấy"
+   },
+   "history_status_other_account": {
+      "message": "Tài khoản khác"
+   },
+   "history_status_rejected": {
+      "message": "Bị từ chối"
+   },
+   "history_status_rejected_banned": {
+      "message": "Bị từ chối/Cấm"
+   },
+   "history_status_reviewing": {
+      "message": "Đang xem xét"
+   },
+   "history_status_unknown": {
+      "message": "Không rõ"
+   },
+   "history_title": {
+      "message": "Lịch sử"
+   },
+   "history_update_status": {
+      "message": "Cập nhật trạng thái"
+   },
+   "history_updating_status_button": {
+      "message": "Đang cập nhật..."
+   },
+   "history_variations_count": {
+      "message": "Biến thể: "
+   },
+   "lowpass_effect": {
+      "message": "Bộ lọc thông thấp"
+   },
+   "max_effect": {
+      "message": "Tối đa 3 hiệu ứng!"
+   },
+   "max_render_seconds": {
+      "message": "Thời gian xử lý tối đa (giây):"
+   },
+   "multi_upload_button": {
+      "message": "Tải lên nhiều âm thanh"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "Xem lịch sử tạo"
+   },
+   "pause_button_label": {
+      "message": "Tạm dừng"
+   },
+   "play_button_label": {
+      "message": "Phát"
+   },
+   "playback_rate_effect": {
+      "message": "Tốc độ phát"
+   },
+   "player_disabled_reason": {
+      "message": "Trình phát bị vô hiệu hóa"
+   },
+   "popup_title": {
+      "message": "Cài đặt Uploader++"
+   },
+   "preview_column_header": {
+      "message": "Xem trước"
+   },
+   "preview_load_fail_message": {
+      "message": "Không tải được xem trước"
+   },
+   "preview_settings": {
+      "message": "Cài đặt Xem trước/Cột"
+   },
+   "reverb_effect": {
+      "message": "Hồi âm"
+   },
+   "sample_rate": {
+      "message": "Tần số mẫu:"
+   },
+   "save_button": {
+      "message": "Lưu"
+   },
+   "select_effect_variate": {
+      "message": "Chọn tối đa 3 hiệu ứng cho các biến thể:"
+   },
+   "selection_effect": {
+      "message": "Đã chọn: "
+   },
+   "show_user_group_selector": {
+      "message": "Hiển thị bộ chọn Người dùng/Nhóm"
+   },
+   "song_settings": {
+      "message": "Âm thanh"
+   },
+   "status_column_header": {
+      "message": "Trạng thái"
+   },
+   "upload_controls": {
+      "message": "Điều khiển tải lên"
+   },
+   "userid": {
+      "message": "ID Người dùng"
+   }
+}

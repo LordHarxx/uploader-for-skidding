@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Script Documentation - history.js</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+h1, h2, h3 { color: #333; }
+code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+.code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+.interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+.script-name { font-weight: bold; color: #005a9c; }
+ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Documentation: <code>history.js</code></h1>
+<p>
+This document details how the <code>history.js</code> script works, which is responsible for powering and managing the extension's history page (<code>history.html</code>). It acts as the user interface controller, fetching data from the local database and the Roblox API to present a complete log of the user's audio generations.
+</p>
+<h2>Overview and Main Purpose</h2>
+<p>
+The purpose of <code>history.js</code> is to provide a rich and interactive interface for users to review the audios they generated. When the user opens <code>history.html</code>, this script comes into action to:
+</p>
+<ul>
+  <li><strong>Load Historical Data:</strong> Retrieve all saved generation records from the extension's IndexedDB.</li>
+  <li><strong>Render the Interface:</strong> Dynamically build the page content, creating a list of records, each showing the generated audio variations.</li>
+  <li><strong>Check Moderation Status:</strong> For each successfully uploaded variation, check its current moderation status on Roblox (Approved, Pending Review, Rejected).</li>
+  <li><strong>Automatic Updates:</strong> Implement a mechanism to periodically update the status of audios still “Pending Review.”</li>
+  <li><strong>Provide User Actions:</strong> Add buttons allowing the user to download audio files, clear history, and force a status refresh.</li>
+</ul>
+<hr>
+<h2>Detailed Features</h2>
+<h3>1. Initialization and Data Loading</h3>
+<p>
+The script starts execution when the <code>DOMContentLoaded</code> event is fired. The initial flow is:
+</p>
+<ol>
+  <li><strong>Fetch User ID:</strong> First, it sends a message (<code>action: 'getCurrentUserId'</code>) to <code>background.js</code> to obtain the currently logged-in Roblox user ID. This is crucial to filter the history and verify asset ownership.</li>
+  <li><strong>Load Records:</strong> The <code>loadHistory</code> function calls <code>loadGenerationHistory()</code>, imported from <code>db.js</code>, to retrieve all records from IndexedDB.</li>
+  <li><strong>Render:</strong> If records are found, it calls <code>renderHistory(records)</code> to build the user interface; otherwise, it displays a “no records” message.</li>
+</ol>
+<div class="code-block">
+<pre><code>
+// Main initialization flow
+document.addEventListener('DOMContentLoaded', async () => {
+
+  // 1. Get the current user ID for ownership checks
+  currentUserId = await fetchCurrentUserId();
+
+  // 2. Load and render the history
+  async function loadHistory() {
+    // Call db.js function to get data
+    const records = await loadGenerationHistory();
+
+    if (records.length === 0) {
+      // Show empty history message
+    } else {
+      // Proceed to build the UI
+      await renderHistory(records);
+    }
+  }
+
+  loadHistory();
+});
+</code></pre>
+</div>
+<h3>2. Dynamic History Rendering</h3>
+<p>
+The <code>renderHistory</code> function is the visual core of the script. It iterates over the database records and builds an HTML block for each:
+</p>
+<ul>
+  <li>For each <strong>generation record</strong>, it creates a <code>&lt;div class="history-item"&gt;</code> showing general information such as the original file name and generation date.</li>
+  <li>It checks if the current user ID matches the record's <code>ownerUserId</code>. If not, it shows a warning that the asset belongs to another account.</li>
+  <li>Inside each item, it builds a (<code>&lt;ul&gt;</code>) list of <strong>audio variations</strong>.</li>
+  <li>For each variation, it adds a <code>&lt;li&gt;</code> containing:
+    <ul>
+      <li>The file name and size.</li>
+      <li>A <strong>Download</strong> button that reconstructs the audio from the stored <code>Blob</code> and triggers the download.</li>
+      <li>A <strong>Status Badge</strong> (<code>&lt;span class="status-badge"&gt;</code>) showing the moderation status.</li>
+    </ul>
+  </li>
+</ul>
+<h3>3. Moderation Status Management</h3>
+<p>
+This is the most complex feature, ensuring users see the most up-to-date status of their audios.
+</p>
+<ol>
+  <li><strong>Local Cache First:</strong> On rendering, it tries to load the status from IndexedDB via <code>loadAssetStatus(assetId, currentUserId)</code>. If a recent status exists, it is displayed immediately for quick loading.</li>
+  <li><strong>Real-Time Check:</strong> If no cache exists or it’s outdated, the script marks the status as “Checking...” and queues the Asset ID for verification. It then calls <code>fetchAndDisplayStatuses</code>.</li>
+  <li><strong>Background Communication:</strong> <code>fetchAndDisplayStatuses</code> sends a message to <code>background.js</code> (<code>checkThumbnailStatus</code> and <code>getModerationStatus</code>) with the queued IDs. The background script calls Roblox APIs as needed.</li>
+  <li><strong>UI Update:</strong> When the statuses return, <code>updateStatusBadge</code> updates the badge text and color on the page (e.g., green for “Approved,” yellow for “Pending Review”).</li>
+  <li><strong>Cache Update:</strong> The new status is saved back to IndexedDB for faster future loads.</li>
+</ol>
+<h3>4. Automatic Refresh and User Actions</h3>
+<ul>
+  <li><strong>Automatic Refresh:</strong> <code>startAutoRefresh</code> sets a <code>setInterval</code> to call <code>fetchAndDisplayStatuses</code> every 30 seconds. It runs only while assets are “Pending Review” or “Checking...” so users see approvals without manual reloads.</li>
+  <li><strong>Action Buttons:</strong> The script adds buttons to:
+    <ul>
+      <li><strong>Clear History:</strong> Prompts confirmation and then calls <code>clearHistory()</code> from <code>db.js</code> to delete all records.</li>
+      <li><strong>Reload:</strong> Simply calls <code>loadHistory()</code> again.</li>
+      <li><strong>Refresh Status:</strong> Forces a new check for all user audios, bypassing the cache.</li>
+    </ul>
+  </li>
+</ul>
+<hr>
+<h2>Interaction with Other Scripts</h2>
+<p>
+<code>history.js</code> is a standalone page script, but critically depends on others for data.
+</p>
+<div class="interaction">
+  <h3 class="script-name">history.html</h3>
+  <p><strong>Interaction Type:</strong> View Controller (DOM)</p>
+  <p>
+    The HTML file controlled by this script. It manipulates elements such as <code>#history-container</code> to build and display the history list.
+  </p>
+</div>
+<div class="interaction">
+  <h3 class="script-name">db.js</h3>
+  <p><strong>Interaction Type:</strong> Direct Module Import (Database Access)</p>
+  <p>
+    <code>history.js</code> has a direct dependency on <code>db.js</code>. It imports and calls functions such as <code>loadGenerationHistory</code>, <code>clearHistory</code>, and <code>loadAssetStatus</code> to interact with the extension’s IndexedDB and retrieve data for display.
+  </p>
+</div>
+<div class="interaction">
+  <h3 class="script-name">background.js</h3>
+  <p><strong>Interaction Type:</strong> Messaging (<code>chrome.runtime.sendMessage</code>)</p>
+  <p>
+    For all operations requiring internet or Roblox API access, <code>history.js</code> delegates tasks to the background script.
+  </p>
+  <ul>
+    <li><strong><code>getCurrentUserId</code>:</strong> Used at initialization to identify the user.</li>
+    <li><strong><code>checkThumbnailStatus</code> / <code>getModerationStatus</code>:</strong> Actions sent to fetch real-time moderation statuses. The background script uses <code>robloxApi.js</code> for the actual API calls.</li>
+  </ul>
+</div>
+<div class="interaction">
+  <h3 class="script-name">content.js</h3>
+  <p><strong>Interaction Type:</strong> Indirect (Data Source)</p>
+  <p>
+    No direct interaction. However, <code>history.js</code> displays data originally created and saved by <code>content.js</code>. The data flow starts in <code>content.js</code> (generating and sending variations), goes through <code>background.js</code> (saving via <code>db.js</code>), and ends here for display.
+  </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Script Documentation - row-display-fixer.js</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+h1, h2, h3 { color: #333; }
+code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+.code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+.interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+.script-name { font-weight: bold; color: #005a9c; }
+ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Documentation: <code>row-display-fixer.js</code></h1>
+<p>
+The <code>row-display-fixer.js</code> script is a small, highly focused content script.  
+Its sole purpose is to inject a set of critical CSS rules directly into the Roblox Creator Dashboard page.  
+It acts as a “patch” or compatibility layer to ensure that UI modifications made by other extension scripts (such as <code>content.js</code> and <code>audioPreview.js</code>) are rendered correctly.
+</p>
+<h2>The Problem It Solves</h2>
+<p>
+The Roblox website, like many modern web applications, is built with UI frameworks (e.g., Material-UI) that generate complex, often obfuscated CSS class names (e.g., <code>.web-blox-css-tss-1netyec-TableRow-root-tableRow</code>).
+</p>
+<p>
+By default, Roblox asset table rows use a table layout (<code>display: table-row</code>). However, the extension scripts inject new cells and columns (<code>&lt;td&gt;</code> and <code>&lt;th&gt;</code>) designed for a flexible layout (<code>display: flex</code>). Trying to inject flexbox-based elements into a table container can cause broken layouts, misalignment, and other visual issues.
+</p>
+<p>
+<code>row-display-fixer.js</code> fixes this by forcing key table elements on the Roblox page to use <code>display: flex</code>, paving the way for the extension’s new columns and buttons to fit in perfectly.
+</p>
+<hr>
+<h2>Detailed Features</h2>
+<h3>1. Dynamic Style Injection</h3>
+<p>
+The core of the script consists of several code blocks following the same pattern:
+</p>
+<ol>
+  <li>Checks if a <code>&lt;style&gt;</code> element with a specific ID already exists on the page to avoid duplicate injections.</li>
+  <li>If it doesn’t exist, creates a new <code>&lt;style&gt;</code> element.</li>
+  <li>Assigns it a unique ID.</li>
+  <li>Sets its <code>textContent</code> to the necessary CSS rules to override Roblox’s default styles.</li>
+  <li>Appends the new <code>&lt;style&gt;</code> element to the document’s <code>&lt;head&gt;</code>.</li>
+</ol>
+<div class="code-block">
+<pre><code>
+// Example of style injection pattern
+const STYLE_ID = 'row-flex-fix-style';
+if (!document.getElementById(STYLE_ID)) {
+  const style = document.createElement('style');
+  style.id = STYLE_ID;
+  style.textContent = `
+    /* Forces table rows to use flexbox */
+    .web-blox-css-tss-1netyec-TableRow-root-tableRow {
+      display: flex;
+    }
+  `;
+  document.head.appendChild(style);
+}
+</code></pre>
+</div>
+<p>
+<strong>Important Note:</strong> The effectiveness of this script relies entirely on the stability of Roblox’s CSS class names. If Roblox updates its site and these class names change, this script will need to be updated.
+</p>
+<h3>2. SPA Navigation Hook (<code>hookSpa</code>)</h3>
+<p>
+This function modifies the browser’s default behavior to handle navigation within a Single Page Application (SPA). In the Creator Dashboard, clicking links often doesn’t reload the entire page; instead, the site uses the browser’s History API (<code>history.pushState</code>) to change the URL and load new content dynamically.
+</p>
+<p>
+The <code>hookSpa</code> function “patches” the <code>history.pushState</code> and <code>history.replaceState</code> methods. Whenever they are called by Roblox’s code, the original method runs and then a custom <code>locationchange</code> event is dispatched on <code>window</code>. This allows other scripts to listen for navigation changes within the SPA — something that isn’t natively possible.
+</p>
+<hr>
+<h2>Interaction with Other Scripts</h2>
+<p>
+This script does not act alone. It is a key piece in a dependency chain.
+</p>
+<div class="interaction">
+  <h3 class="script-name">background.js</h3>
+  <p><strong>Interaction Type:</strong> Injector</p>
+  <p>
+    <code>row-display-fixer.js</code> is injected into the page by <code>background.js</code>.  
+    The background script monitors navigation, and as soon as the user accesses the Creator Dashboard, it programmatically executes this script in the tab.  
+    This ensures that the CSS “patches” are applied as early as possible, before any other UI modifications.
+  </p>
+</div>
+<div class="interaction">
+  <h3 class="script-name">content.js and audioPreview.js</h3>
+  <p><strong>Interaction Type:</strong> Core Dependency</p>
+  <p>
+    These two scripts are the main <strong>consumers</strong> of <code>row-display-fixer.js</code>’s effects.  
+    They rely on the injected CSS rules for their custom upload buttons and new status/preview columns to render properly.  
+    Without the <code>display: flex</code> styles applied by this script, their UI elements would likely appear broken or misaligned.
+  </p>
+  <p>
+    Think of <code>row-display-fixer.js</code> as the “foundation” that allows the “buildings” (more complex UI features) to stand firm.
+  </p>
+</div>
+</body>
+</html>

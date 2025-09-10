@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Script Documentation - audioPreview.js</title>
+    <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+    h1, h2, h3 { color: #333; }
+    code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+    .code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+    .interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+    .script-name { font-weight: bold; color: #005a9c; }
+    ul { padding-left: 20px; }
+    </style>
+</head>
+
+<body>
+    <h1>Documentation: <code>audioPreview.js</code></h1>
+    <p>
+        This document explains the functionality of <code>audioPreview.js</code>, a content script designed to
+        significantly enhance the audio asset list in the Roblox Creator Dashboard.
+    </p>
+    <h2>Overview and Main Purpose</h2>
+    <p>
+        The main goal of <code>audioPreview.js</code> is to overcome the limitations of Roblox's default asset view.
+        When injected into the Creator Dashboard, it dynamically modifies the audio asset table to include
+        new feature-rich columns:
+    </p>
+    <ul>
+        <li><strong>Status Column:</strong> Displays the asset thumbnail and moderation status (e.g., "Completed,"
+            "Blocked"). This provides immediate visual confirmation of the asset's state.</li>
+        <li><strong>Preview Column:</strong> Adds a fully functional, custom audio player directly in the table row,
+            allowing users to play, pause, seek, and download their audio assets without navigating to a
+            separate page.</li>
+    </ul>
+    <p>The script is highly dynamic, responding to user preferences set in the extension popup and changes in
+        page content as the user navigates through the dashboard.</p>
+    <hr>
+    <h2>Detailed Features</h2>
+    <h3>1. Initialization and Lifecycle</h3>
+    <p>
+        The script is encapsulated in an IIFE (Immediately Invoked Function Expression) to avoid polluting the global scope.
+        Its lifecycle begins when the document is ready (<code>DOMContentLoaded</code>).
+    </p>
+    <ol>
+        <li><strong>Load Preferences:</strong> It first loads user settings (e.g., whether to show the preview column)
+            from <code>chrome.storage.sync</code>.</li>
+        <li><strong>Setup MutationObserver:</strong> Since the Roblox Creator Dashboard is a Single Page Application
+            (SPA) that loads content dynamically, the script cannot just run once. It sets up a
+            <code>MutationObserver</code> to watch for changes in the document body. When the audio table is added to the
+            page, the observer triggers the main processing logic.</li>
+        <li><strong>Listen for Changes:</strong> It also listens for changes in user preferences via
+            <code>chrome.storage.onChanged</code>, allowing it to re-render the table in real time if a user toggles a
+            feature from the popup.</li>
+    </ol>
+    <div class="code-block">
+        <pre><code>
+        async function initialize() {
+        await loadPreferences();
+        updateLastPrefsState();
+        const observer = new MutationObserver((mutations) => {
+            if (shouldProcess) {
+                debounce(processTable, 200);
+            }
+        });
+        observer.observe(document.body, { 
+            childList: true, 
+            subtree: true,
+        });
+        if (document.querySelector(SELECTORS.table)) {
+            processTable();
+        }
+        }
+        </code></pre>
+    </div>
+    <h3>2. Dynamic UI Modification</h3>
+    <p>
+        The core logic resides in the <code>processTable</code> and <code>processRow</code> functions. When triggered,
+        the script performs the following actions:
+    </p>
+    <ul>
+        <li><strong>Style Injection:</strong> The <code>injectStyles</code> function adds a <code>&lt;style&gt;</code>
+            block to the page header. This CSS defines the layout for the new columns and the custom audio player, and
+            also hides the original, less functional table row content.</li>
+        <li><strong>Header Creation:</strong> The <code>updateHeaders</code> function adds the "Status" and "Preview"
+            headers (<code>&lt;th&gt;</code> elements) to the table, based on user preferences.</li>
+        <li><strong>Row Processing:</strong> The script iterates through each (<code>&lt;tr&gt;</code>) row in the
+            table. For each row, it extracts the <strong>Asset ID</strong> from the link.</li>
+        <li><strong>Cell Creation:</strong> Based on the Asset ID and user settings, it calls
+            <code>createStatusCell</code> and/or <code>createPreviewCell</code> to build and inject the new
+            (<code>&lt;td&gt;</code>) cells into the row. This is done in batches to prevent page freezing if many
+            assets are loaded at once.</li>
+    </ul>
+    <div class="code-block">
+        <pre><code>
+        async function processRow(row, forceUpdate = false) {
+        const assetLink = row.querySelector("a[href*=\'/store/\']");
+        const match = assetLink?.href.match(/store\\/(\\d+)/);
+        if (!match) return;
+        const assetId = match;
+        if (userPrefs.statusEnabled) {
+            promises.push(createStatusCell(row, assetId));
+        }
+        if (userPrefs.previewColEnabled) {
+            promises.push(createPreviewCell(row, assetId));
+        }
+        await Promise.all(promises);
+        }
+        </code></pre>
+    </div>
+    <h3>3. The Custom Audio Player</h3>
+    <p>
+        The <code>createPlayer</code> function is responsible for building the interactive audio player. This is a
+        complex component built entirely from scratch.
+    </p>
+    <ol>
+        <li><strong>HTML Injection:</strong> Injects a predefined HTML structure for the player, including a
+            play/pause button, a hidden <code>&lt;audio&gt;</code> element, timestamps, a seek slider, and a
+            download button.</li>
+        <li><strong>Fetch Audio Data:</strong> Sends a message (<code>action: "getAssetUrl"</code>) to the
+            background script. This is critical because content scripts cannot directly make the necessary API requests.
+            The background script returns the direct URL to the audio file.</li>
+        <li><strong>Blob Conversion:</strong> Fetches the audio from the URL and converts it into a Blob. This Blob URL
+            is then assigned to the <code>src</code> of the <code>&lt;audio&gt;</code> element. This is an efficient way
+            to handle media and enables download functionality.</li>
+        <li><strong>Event Handling:</strong> Attaches event listeners to make the player interactive:
+            <ul>
+                <li><code>play/pause</code> on the button.</li>
+                <li>Timeline updates using <code>requestAnimationFrame</code> for smooth progress.</li>
+                <li>Seek/fast-forward functionality using <code>pointerdown</code>, <code>pointermove</code>, and <code>pointerup</code> events on the slider.</li>
+                <li>A <code>click</code> listener on the download button to save the audio file locally.</li>
+            </ul>
+        </li>
+    </ol>
+    <div class="code-block">
+        <pre><code>
+        async function createPlayer(containerCell, assetId) {
+        containerCell.innerHTML = `&lt;div class="audio-container"&gt;...&lt;/div&gt;`;
+        const urlResponse = await sendMessage({ action: "getAssetUrl", assetId });
+        if (!urlResponse.success) throw new Error("Failed to get URL");
+        const blob = await fetch(urlResponse.data).then(res => res.blob());
+        const blobUrl = URL.createObjectURL(blob);
+        const audio = containerCell.querySelector(\'audio\');
+        audio.src = blobUrl;
+        }
+        </code></pre>
+    </div>
+    <hr>
+    <h2>Interaction with Other Scripts</h2>
+    <p>
+        <code>audioPreview.js</code> is the visual front-end for this feature, but it heavily relies on other scripts for
+        data and settings.
+    </p>
+    <div class="interaction">
+        <h3 class="script-name">background.js</h3>
+        <p><strong>Type of Interaction:</strong> Messaging (<code>chrome.runtime.sendMessage</code>)</p>
+        <p>This is the most crucial interaction. <code>audioPreview.js</code> delegates all Roblox API communication to
+            the background script.</p>
+        <ul>
+            <li><strong><code>getThumbnails</code>:</strong> Sent to fetch the thumbnail URL and moderation status for
+                an asset ID. Used to build the "Status" column.</li>
+            <li><strong><code>getAssetUrl</code>:</strong> Sent to get the direct, playable URL for the audio file. This
+                is the main requirement for the audio player to function.</li>
+            <li><strong><code>getCSRF</code>:</strong> Used to obtain a CSRF token, a general prerequisite for making
+                authenticated requests.</li>
+        </ul>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">popup.js &amp; popup.html</h3>
+        <p><strong>Type of Interaction:</strong> Shared Storage (<code>chrome.storage.sync</code>)</p>
+        <p>The interaction is indirect. The user toggles settings in the popup, which <code>popup.js</code> saves to
+            storage. <code>audioPreview.js</code> reads these settings to determine its behavior.</p>
+        <ul>
+            <li><code>statusEnabled</code>: Toggles the "Status" column.</li>
+            <li><code>previewColEnabled</code>: Toggles the "Preview" column.</li>
+            <li><code>imageEnabled</code>: Toggles the thumbnail image inside the "Status" column.</li>
+            <li><code>audioEnabled</code>: Toggles the entire audio player inside the "Preview" column.</li>
+        </ul>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">robloxApi.js</h3>
+        <p><strong>Type of Interaction:</strong> Indirect (via <code>background.js</code>)</p>
+        <p><code>audioPreview.js</code> never calls this module directly. It sends a message to
+            <code>background.js</code>, which then uses functions inside <code>robloxApi.js</code> (such as
+            <code>getAssetDeliveryUrls</code>) to fulfill the request.</p>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">row-display-fixer.js</h3>
+        <p><strong>Type of Interaction:</strong> Cooperative Dependency</p>
+        <p>This is a helper script injected into the page separately. Its sole purpose is to fix CSS layout issues
+            in Roblox's default table by applying styles like <code>display: flex</code> to table rows.
+            <code>audioPreview.js</code> relies on these fixes to ensure its new columns render correctly and do not
+            break the page layout. It does not call the script directly but depends on its effects.</p>
+    </div>
+</body>
+</html>

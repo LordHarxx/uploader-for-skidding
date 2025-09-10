@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Script Documentation - content.js</title>
+    <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 900px; padding: 2em; }
+    h1, h2, h3 { color: #333; }
+    code { background-color: #eee; border-radius: 3px; font-family: "Courier New", Courier, monospace; padding: 0.2em 0.4em; }
+    .code-block { background-color: #f4f4f4; border-left: 5px solid #ccc; margin: 1.5em 0; padding: 1em 1.5em; overflow-x: auto; }
+    .interaction { border: 1px solid #ddd; border-radius: 5px; padding: 1em; margin-bottom: 1em; }
+    .script-name { font-weight: bold; color: #005a9c; }
+    ul { padding-left: 20px; }
+    </style>
+</head>
+
+<body>
+    <h1>Documentation: <code>content.js</code></h1>
+    <p>
+        This document details the functionality of the <code>content.js</code> script, which acts as the core of the
+        Chrome extension, modifying the Roblox Creator Dashboard page to add new audio upload and processing features.
+    </p>
+    <h2>Overview</h2>
+    <p>
+        <code>content.js</code> is a <strong>content script</strong>. This means it is injected and runs directly
+        in the context of a specific web page — in this case, Roblox's "Creator Dashboard" when the "Audio" tab is
+        active. Its main responsibility is to enhance the user experience by adding tools that do not exist natively.
+    </p>
+    <p>Main functionalities include:</p>
+    <ul>
+        <li><strong>UI Injection:</strong> Adds buttons for multi-file uploads and for generating audio variations.</li>
+        <li><strong>Audio Processing:</strong> Uses the Web Audio API to create multiple variations of a single audio file,
+            applying effects randomly.</li>
+        <li><strong>Upload Management:</strong> Controls the process of uploading files (original or generated) to
+            Roblox.</li>
+        <li><strong>Communication:</strong> Interacts with other extension components to perform background tasks
+            and read user-defined settings.</li>
+    </ul>
+    <hr>
+    <h2>Detailed Functionalities</h2>
+    <h3>1. Initialization and Settings</h3>
+    <p>
+        On load, the script first reads the saved settings via <code>chrome.storage.sync</code>. These settings are
+        defined by the user in the extension popup (managed by <code>popup.js</code>).
+    </p>
+    <div class="code-block">
+        <pre><code>
+        // Variables customizable by the user in the popup
+        let multiUploadEnabled = true;
+        let generatedUploadEnabled = true;
+        let chooserEnabled = true;
+        let TARGET_SAMPLE_RATE = 48000;
+        let MAX_RENDER_SECONDS = 120;
+        let SELECTED_EFFECTS = [];
+        // Read user preferences
+        chrome.storage.sync.get({ ... }, prefs => {
+        // Update variables with saved values
+        });
+        // Listen for setting changes to update in real time
+        chrome.storage.onChanged.addListener(changes => {
+        // Update variables and UI if needed
+        });
+        </code></pre>
+    </div>
+    <p>
+        This allows <code>content.js</code> to dynamically know which buttons and features should be displayed and how
+        audio processing should behave (sample rate, maximum duration, preferred effects).
+    </p>
+    <h3>2. User Interface (UI) Injection</h3>
+    <p>
+        Roblox loads page content dynamically. To ensure that custom buttons are added in the correct location,
+        the script uses a <code>MutationObserver</code>.
+    </p>
+    <ul>
+        <li>The <code>observer</code> monitors the <code>document.body</code> for changes in the page structure.</li>
+        <li>When a change occurs, the <code>createUploadButton()</code> function is called.</li>
+        <li>This function checks if the URL matches the audio page (<code>activeTab=Audio</code>).</li>
+        <li>It then tries to find the upload container using a list of CSS selectors and XPath
+            (<code>cssSelectors</code>, <code>xpathSelectors</code>) to ensure robustness against Roblox UI updates.</li>
+        <li>If the container is found and custom buttons do not already exist, they are created and inserted at the top
+            of the container.</li>
+    </ul>
+    <p>
+        The buttons added are:
+    <ul>
+        <li><strong>Target Selector (User/Group):</strong> Allows the user to choose whether the audio will be uploaded
+            to their personal account or to a group.</li>
+        <li><strong>Multi-Upload:</strong> Triggers the <code>onUploadClick</code> function, which opens a file picker
+            to upload multiple audios at once.</li>
+        <li><strong>Generate & Upload Variations:</strong> Triggers the <code>onProcessClick</code> function, which
+            starts the audio variation generation flow.</li>
+    </ul>
+    </p>
+    <h3>3. Audio Variation Generation</h3>
+    <p>
+        This is the script’s most complex feature. When the user clicks "Generate & Upload Variations" and selects
+        a file, the following process occurs:
+    </p>
+    <ol>
+        <li><strong>Decoding:</strong> The audio file is read and decoded into a raw format (AudioBuffer) using the Web Audio API.</li>
+        <li><strong>Effect "Recipe" Creation:</strong> The script generates <code>VARIATION_COUNT</code> (10 by
+            default) sets of effects. Each set contains up to 3 distinct audio effects, randomly chosen from the
+            <code>improvedEffectsPool</code>. There is logic to avoid incompatible combinations (e.g., not using
+            multiple filters like low-pass and high-pass together). If the user has pre-selected effects in the popup,
+            they take priority.</li>
+        <li><strong>Offline Rendering:</strong> For each set of effects, an <code>OfflineAudioContext</code> is created.
+            This allows the audio to be processed as quickly as possible without actually playing it. The original
+            audio is passed through the chosen effect chain.</li>
+        <li><strong>Normalization:</strong> After applying effects, the resulting audio may have volume peaks
+            (clipping). The <code>normalizeAudio</code> function adjusts the volume to avoid distortion, ensuring
+            the maximum amplitude is 0.95.</li>
+        <li><strong>MP3 Encoding (with Web Workers):</strong> Encoding 10 audio files to MP3 on the main thread
+            would freeze the page. To prevent this, the script uses a <strong>Web Worker pool</strong>
+            (<code>workerPool</code>). Each rendered audio is sent to an available worker, which encodes it into MP3
+            using the <code>lame.min.js</code> library. This distributes the workload and keeps the UI
+            responsive.</li>
+        <li><strong>Finalization:</strong> In the end, the process results in a list of <code>File</code> objects, each
+            being an MP3 variation ready to be uploaded.</li>
+    </ol>
+    <h3>4. Upload Process</h3>
+    <p>
+        Once the files are prepared (either via multi-selection or variation generation), the script starts the
+        upload.
+    </p>
+    <ul>
+        <li>The <code>uploadAll</code> function manages concurrent uploads of multiple files. To avoid overloading
+            Roblox’s server or being rate-limited, it limits concurrency to <code>UPLOAD_CONCURRENCY</code> (5 by
+            default).</li>
+        <li>Each file is passed to the <code>uploadAudioFile</code> function.</li>
+        <li>This function <strong>cannot</strong> make the API call directly. Instead, it sends a message to the
+            background script (<code>background.js</code>) with the <code>"uploadAudio"</code> action. The message
+            contains the file name, its Base64 content, and the destination (user or group).</li>
+        <li>The background script, which has the required permissions, performs the upload and returns the result.</li>
+        <li>After all variations are uploaded, the script sends another message (<code>"saveToHistory"</code>) to
+            <code>background.js</code>, containing the generation details so they can be saved to history.</li>
+    </ul>
+    <hr>
+    <h2>Interaction with Other Scripts</h2>
+    <p>
+        <code>content.js</code> does not work in isolation. It is the "face" of the extension but depends on other
+        scripts for critical functionality.
+    </p>
+    <div class="interaction">
+        <h3 class="script-name">background.js</h3>
+        <p><strong>Interaction Type:</strong> Messages (<code>chrome.runtime.sendMessage</code>)</p>
+        <p>
+            This is the most important interaction. Since content scripts have restricted API access and cannot make
+            cross-origin requests, <code>content.js</code> delegates all backend operations to
+            <code>background.js</code>.
+        </p>
+        <ul>
+            <li><strong>Action <code>uploadAudio</code>:</strong> When <code>content.js</code> needs to send an audio file,
+                it packages the file data and sends it to the background script.</li>
+            <li><strong>Action <code>saveToHistory</code>:</strong> After a successful generation, it sends the metadata
+                of the generated files (name, size, Asset ID returned by Roblox) so the background script can save them
+                in the database.</li>
+        </ul>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">popup.js and popup.html</h3>
+        <p><strong>Interaction Type:</strong> Synced Storage (<code>chrome.storage.sync</code>)</p>
+        <p>
+            The interaction with the popup is indirect. The user changes settings in the popup
+            (<code>popup.html</code>), and the <code>popup.js</code> script saves these preferences to
+            <code>chrome.storage.sync</code>. <code>content.js</code> reads these preferences to configure its behavior.
+        </p>
+        <ul>
+            <li><code>multiUploadEnabled</code>: Defines whether the multi-upload button should be displayed.</li>
+            <li><code>generatedUploadEnabled</code>: Defines whether the generate variations button should be displayed.
+            </li>
+            <li><code>targetSampleRate</code> / <code>maxRenderSeconds</code>: Parameters used during audio generation.
+            </li>
+            <li><code>selectedEffects</code>: A list of effects the user wants to appear more frequently in
+                variations.</li>
+        </ul>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">robloxApi.js</h3>
+        <p><strong>Interaction Type:</strong> Indirect (via <code>background.js</code>)</p>
+        <p>
+            <code>content.js</code> <strong>never</strong> calls functions from <code>robloxApi.js</code> directly. The
+            <code>background.js</code> script uses this module to organize and execute API calls to Roblox, such as
+            getting the CSRF token and sending audio data. <code>content.js</code> only initiates the action that
+            leads the background script to use this module.
+        </p>
+    </div>
+    <div class="interaction">
+        <h3 class="script-name">db.js</h3>
+        <p><strong>Interaction Type:</strong> Indirect (via <code>background.js</code>)</p>
+        <p>
+            Similar to <code>robloxApi.js</code>, the interaction is indirect. When <code>content.js</code> sends the
+            <code>"saveToHistory"</code> message, it is the <code>background.js</code> script that uses
+            <code>db.js</code> functions to open IndexedDB and save generation data. <code>content.js</code> has no
+            knowledge of the database structure.
+        </p>
+    </div>
+</body>
+</html>

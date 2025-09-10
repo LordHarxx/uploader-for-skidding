@@ -1,0 +1,248 @@
+{
+   "audio_unavailable_reason": {
+      "message": "ऑडियो उपलब्ध नहीं है"
+   },
+   "bandpass_effect": {
+      "message": "बैंड-पास फ़िल्टर"
+   },
+   "chorus_effect": {
+      "message": "कोरस"
+   },
+   "compressor_effect": {
+      "message": "कंप्रेसर"
+   },
+   "delay_effect": {
+      "message": "डिले"
+   },
+   "distortion_effect": {
+      "message": "डिस्टॉर्शन"
+   },
+   "download_button_label": {
+      "message": "ऑडियो डाउनलोड करें"
+   },
+   "download_image_alt": {
+      "message": "डाउनलोड आइकन"
+   },
+   "effects_title": {
+      "message": "प्रभाव"
+   },
+   "enable_audio_preview": {
+      "message": "ऑडियो पूर्वावलोकन सक्षम करें"
+   },
+   "enable_generated_upload": {
+      "message": "10 यादृच्छिक ऑडियो का जनरेटर सक्षम करें"
+   },
+   "enable_image_preview": {
+      "message": "चित्र पूर्वावलोकन सक्षम करें"
+   },
+   "enable_multi_upload": {
+      "message": "एकाधिक अपलोड सक्षम करें"
+   },
+   "enable_preview_column": {
+      "message": "“पूर्वावलोकन” कॉलम सक्षम करें"
+   },
+   "enable_status_column": {
+      "message": "“स्थिति” कॉलम सक्षम करें"
+   },
+   "extension_description": {
+      "message": "अपलोड करना आसान बनाएं! Uploader++ आपको Roblox पर एक साथ 10 ऑडियो अपलोड करने और 1 से 10 प्रकार बनाने की अनुमति देता है।"
+   },
+   "gain_effect": {
+      "message": "स्मूद गेन"
+   },
+   "generate_upload_button": {
+      "message": "10 ऑडियो प्रकार उत्पन्न करें"
+   },
+   "grup_id": {
+      "message": "ग्रुप आईडी"
+   },
+   "grupid": {
+      "message": "ग्रुप आईडी"
+   },
+   "heading": {
+      "message": "Uploader++ सेटिंग्स"
+   },
+   "highpass_effect": {
+      "message": "हाई-पास फ़िल्टर"
+   },
+   "history_automatic_monitoring_alert": {
+      "message": "स्वचालित निगरानी शुरू हो गई है!"
+   },
+   "history_clear_button": {
+      "message": "इतिहास साफ़ करें"
+   },
+   "history_clear_confirm": {
+      "message": "क्या आप वाकई सारा इतिहास साफ़ करना चाहते हैं?"
+   },
+   "history_clear_error": {
+      "message": "इतिहास साफ़ करने में त्रुटि: "
+   },
+   "history_clear_success": {
+      "message": "इतिहास सफलतापूर्वक साफ़ किया गया!"
+   },
+   "history_download_button": {
+      "message": "डाउनलोड"
+   },
+   "history_download_error": {
+      "message": "फ़ाइल डाउनलोड करने में त्रुटि: "
+   },
+   "history_fetch_status_failed": {
+      "message": "स्थिति प्राप्त करने में विफल।"
+   },
+   "history_generated_on": {
+      "message": "जनरेट किया गया: "
+   },
+   "history_load_error": {
+      "message": "इतिहास लोड करने में त्रुटि: "
+   },
+   "history_login_alert": {
+      "message": "ऑडियो स्थिति की जाँच के लिए आपको Roblox में लॉग इन होना चाहिए।"
+   },
+   "history_no_records": {
+      "message": "कोई इतिहास नहीं मिला।"
+   },
+   "history_no_user_assets_alert": {
+      "message": "वर्तमान उपयोगकर्ता से अपडेट करने के लिए कोई संसाधन नहीं मिला।"
+   },
+   "history_no_variations": {
+      "message": "कोई प्रकार नहीं मिला"
+   },
+   "history_original_file": {
+      "message": "मूल फ़ाइल: "
+   },
+   "history_ownership_warning": {
+      "message": "⚠️ दूसरे अकाउंट से ऑडियो"
+   },
+   "history_page_title": {
+      "message": "जनरेशन इतिहास"
+   },
+   "history_refresh_status_button": {
+      "message": "स्थिति अपडेट करें"
+   },
+   "history_reload_button": {
+      "message": "रीलोड करें"
+   },
+   "history_start_monitoring_button": {
+      "message": "निगरानी शुरू करें"
+   },
+   "history_status_approved": {
+      "message": "स्वीकृत"
+   },
+   "history_status_check_error": {
+      "message": "स्थिति जाँचने में त्रुटि"
+   },
+   "history_status_checking": {
+      "message": "जाँच हो रही है..."
+   },
+   "history_status_failed": {
+      "message": "अपलोड विफल"
+   },
+   "history_status_login_required": {
+      "message": "लॉगिन आवश्यक है"
+   },
+   "history_status_no_id": {
+      "message": "कोई आईडी नहीं"
+   },
+   "history_status_not_found": {
+      "message": "नहीं मिला"
+   },
+   "history_status_other_account": {
+      "message": "दूसरा अकाउंट"
+   },
+   "history_status_rejected": {
+      "message": "अस्वीकृत"
+   },
+   "history_status_rejected_banned": {
+      "message": "अस्वीकृत/प्रतिबंधित"
+   },
+   "history_status_reviewing": {
+      "message": "समीक्षा हो रही है"
+   },
+   "history_status_unknown": {
+      "message": "अज्ञात"
+   },
+   "history_title": {
+      "message": "इतिहास"
+   },
+   "history_update_status": {
+      "message": "स्थिति अपडेट करें"
+   },
+   "history_updating_status_button": {
+      "message": "अपडेट हो रहा है..."
+   },
+   "history_variations_count": {
+      "message": "प्रकार: "
+   },
+   "lowpass_effect": {
+      "message": "लो-पास फ़िल्टर"
+   },
+   "max_effect": {
+      "message": "अधिकतम 3 प्रभाव!"
+   },
+   "max_render_seconds": {
+      "message": "अधिकतम रेंडर समय (सेकंड):"
+   },
+   "multi_upload_button": {
+      "message": "एकाधिक ऑडियो अपलोड करें"
+   },
+   "name_titler": {
+      "message": "UPLOADER++"
+   },
+   "open_history_button": {
+      "message": "जनरेशन इतिहास देखें"
+   },
+   "pause_button_label": {
+      "message": "रोकें"
+   },
+   "play_button_label": {
+      "message": "चलाएँ"
+   },
+   "playback_rate_effect": {
+      "message": "प्लेबैक गति"
+   },
+   "player_disabled_reason": {
+      "message": "प्लेयर अक्षम"
+   },
+   "popup_title": {
+      "message": "Uploader++ सेटिंग्स"
+   },
+   "preview_column_header": {
+      "message": "पूर्वावलोकन"
+   },
+   "preview_load_fail_message": {
+      "message": "पूर्वावलोकन लोड करने में विफल"
+   },
+   "preview_settings": {
+      "message": "पूर्वावलोकन/कॉलम सेटिंग्स"
+   },
+   "reverb_effect": {
+      "message": "रीवरब"
+   },
+   "sample_rate": {
+      "message": "सैंपल रेट:"
+   },
+   "save_button": {
+      "message": "सहेजें"
+   },
+   "select_effect_variate": {
+      "message": "प्रकारों के लिए अधिकतम 3 प्रभाव चुनें:"
+   },
+   "selection_effect": {
+      "message": "चयनित: "
+   },
+   "show_user_group_selector": {
+      "message": "यूज़र/ग्रुप चयनकर्ता दिखाएँ"
+   },
+   "song_settings": {
+      "message": "ऑडियो"
+   },
+   "status_column_header": {
+      "message": "स्थिति"
+   },
+   "upload_controls": {
+      "message": "अपलोड नियंत्रण"
+   },
+   "userid": {
+      "message": "यूज़र आईडी"
+   }
+}
